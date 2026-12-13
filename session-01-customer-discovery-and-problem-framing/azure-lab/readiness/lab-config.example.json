@@ -1,0 +1,27 @@
+{
+  "_comment": "Step 2 creates readiness/lab-config.json from this file and fills it from your answers (run it with -All / --all for the group details). Never committed. The password is never stored. Values left as <...> are skipped by step 3.",
+
+  "lab_username": "<vLabs field: loginId>",
+  "tenant_id": "<vLabs field: eaTenantId>",
+  "subscription_id": "<vLabs field: eaSubscriptionGuid>",
+  "expected_user_domain": "<domain of the lab user, e.g. labs.example.com>",
+  "resource_group": "<your group's resource group>",
+
+  "openai_endpoint": "https://<resource>.openai.azure.com",
+  "chat_deployment": "<chat deployment name>",
+  "embedding_deployment": "<embedding deployment name>",
+  "api_version": "2024-10-21",
+
+  "search_endpoint": "https://<service>.search.windows.net",
+  "document_intelligence_endpoint": "https://<resource>.cognitiveservices.azure.com",
+  "storage_account": "<storage account name>",
+  "storage_container": "<container with your case documents>",
+
+  "acr_name": "<container registry name, without .azurecr.io>",
+  "container_app": "<your container app name>",
+
+  "devops_org_url": "https://dev.azure.com/<organisation>",
+  "devops_project": "<project>",
+  "devops_repo": "<your group's repository>",
+  "devops_pipeline": "<your group's pipeline name>"
+}

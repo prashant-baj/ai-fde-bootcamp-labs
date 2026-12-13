@@ -1,0 +1,6 @@
+azure-identity>=1.17
+openai>=1.40
+azure-search-documents>=11.5
+azure-ai-documentintelligence>=1.0
+azure-storage-blob>=12.19
+pypdf>=4.0

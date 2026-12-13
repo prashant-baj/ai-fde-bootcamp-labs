@@ -1,0 +1,36 @@
+# Secrets and local config: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+**/readiness/lab-config.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Logs and local data produced by the labs
+logs/
+*.jsonl
+!**/samples/*.jsonl
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notes for the people who provision Azure: not published
+docs/
+
+# Sessions are published one at a time. To open a session, delete its line below.
+# (Session 3 holds the pipeline template; it is published with that session.)
+session-02-problem-decomposition-and-scoping/
+session-03-prompting-tools-and-a-first-deployed-endpoint/
+session-04-rag-architecture-ingestion-and-indexing/
