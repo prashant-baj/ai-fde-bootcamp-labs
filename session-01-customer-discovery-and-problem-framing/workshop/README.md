@@ -1,54 +1,55 @@
-# Session 1 workshop: your first discovery interview
+# Session 1 workshop: meet your group and your case
 
-**Time:** 43 minutes. **Output:** an evidence log and a problem statement somebody could disagree with.
+**Time:** 40 minutes. **Output:** a group that knows each other, a case read closely, and the first questions for your client.
 
-Your group meets its client tonight through the case pack. The mentor plays the client: answers come only to what you ask, and nothing is volunteered. Some clients asked for something; some asked for nothing, and your job is to spot the opportunity.
+Your group receives its case study tonight. You do not interview the client tonight: you get to know each other and the case, and write the questions you will put to the client in the next session. The mentor plays the client, and answers come only to what you ask.
 
 ## Steps
 
 | # | Step | Time | How |
 | --- | --- | --- | --- |
-| 1 | Read your pack aloud, assign roles | 8 min | Client lead, scribe, timekeeper, silence-counter |
-| 2 | Sort what you have been told | 7 min | Symptom, problem, solution in disguise, constraint |
-| 3 | Choose your eight questions | 8 min | At least three of the seven AI discovery questions |
-| 4 | Interview the client | 6 min | Eight questions, strictly. Observers note method only |
-| 5 | Evidence log and problem statement | 10 min | Observed, believed, assumed. One statement that can be wrong |
+| 1 | Meet your group | 8 min | What you have built, what you are best at, what you want to learn. Pick first roles |
+| 2 | Read your case study aloud | 10 min | Take turns. Mark anything that surprises you or does not add up |
+| 3 | Sort what you read | 8 min | Symptom, problem, request, constraint. Who wants what? |
+| 4 | Start your evidence log | 8 min | One row per claim in the case. Observed, believed or assumed |
+| 5 | First questions, first draft | 6 min | Eight questions for the client; the problem in one paragraph |
 
-**One rule:** ask what happens, not what they want. "Walk me through it" beats "what would you like?" Spend one question on someone outside the sponsor's office.
+**One rule:** do not solve yet. No models and no architecture tonight. Tonight is about your client and each other.
 
-## Doing it well
+## Starting well
 
-**Asking**
-- Ladder at least once: "why does that matter?", then again.
-- Let silences run; the silence-counter signals at four seconds.
-- Ask who is not in the room: who feels the pain, and who can say no.
+**As a group**
+- Hear everyone's background: application, data, product, infrastructure. You need all of it.
+- Mix skills across roles. The data engineer will lead a client conversation too.
+- Agree how you work: channel, repository, when you meet between sessions.
+- Rotate the voice. Somebody new presents each time.
 
-**Logging**
-- Write their words in quotation marks, not yours.
-- Label every claim: observed, believed or assumed.
-- Do not solve yet: no model or product names in the problem statement.
-- Note what you did not ask. It becomes tomorrow's first question.
+**With the case**
+- Read it twice, slowly. The second reading finds what the first one missed.
+- Quote, do not paraphrase. The client's words go in the evidence log, in quotation marks.
+- Mark what is missing. Every gap is a question, or an assumption to label.
+- Do not solve yet. No model or product names in the problem statement.
 
 ## Roles
 
 | Role | Owns |
 | --- | --- |
+| Client lead | The client conversation and the brief |
 | Scribe | The files and the commits |
 | Timekeeper | The hard stops, called at each step |
-| Driver | The keyboard. Types what the group decides |
 | Voice | Presents at the debrief. Somebody new each time |
+
+Roles rotate at each phase of the programme.
 
 ## Hand in
 
-[`evidence-log.md`](../templates/evidence-log.md), [`problem-statement.md`](../templates/problem-statement.md) and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed.
+[`evidence-log.md`](../templates/evidence-log.md), [`questions.md`](../templates/questions.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed to your group's repository.
 
 ## Debrief
 
-Your voice reads only your problem statement. The room tries to say "no, that is not it". Then a tally across all groups:
+Your voice introduces your client in 60 seconds, then reads the one question you most want answered. Then a tally across all groups:
 
-- How many of your eight questions were laddering questions?
-- How many asked what a wrong answer costs?
-- How many asked who is accountable?
-- Which question got the vaguest answer?
-
-**Test your statement:** read it without its last four words. If it names a technology and is still true without it, the technology was never the problem.
+- How many of your eight questions ask what happens today?
+- How many ask who is affected, or who decides?
+- How many groups already have a solution in mind?
+- Which part of your case is least clear?

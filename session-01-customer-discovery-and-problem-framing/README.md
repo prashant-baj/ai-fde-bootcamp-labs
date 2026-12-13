@@ -5,8 +5,8 @@
 | | |
 | --- | --- |
 | **Phase** | Design |
-| **Workshop** | [Your first discovery interview](workshop/) |
-| **Templates** | [Evidence log, problem statement, judgement log](templates/) |
+| **Workshop** | [Meet your group and your case](workshop/) |
+| **Templates** | [Evidence log, questions, problem statement, judgement log](templates/) |
 | **Azure lab** | [Readiness: laptop, vLabs sign-in, Azure access](azure-lab/) (18 min) |
 
 ## By the end of the session you can
@@ -14,7 +14,7 @@
 1. Explain why AI solutions need an engineer who owns the outcome, not just the build.
 2. Describe the AI solution loop and what you own at each stage, including when a person must decide.
 3. Run a discovery conversation that separates the request from the problem when the ask is "add AI".
-4. Start your case: questions asked, answers logged as evidence, a first problem statement drafted.
+4. Get started on your case: meet your group, read the case closely, log what you know and what you must ask.
 
 ## Concepts covered
 
@@ -29,10 +29,10 @@
 
 ## What you hand in
 
-`discovery/evidence-log.md`, `discovery/problem-statement.md` and the first two lines (Opportunity and Trust) of `judgement-log.md`, committed to your group's repository.
+`discovery/evidence-log.md`, `discovery/questions.md`, a first-draft `discovery/problem-statement.md`, and the first two lines (Opportunity and Trust) of `judgement-log.md`, committed to your group's repository.
 
 ## Before session 2
 
-- Problem statement and evidence log committed.
+- Evidence log, questions and first-draft problem statement committed. Your questions go to the client at the start of session 2.
 - One line per group: which part of your client's problem probably needs no AI at all.
 - Anything red in the readiness lab: send the FAIL lines to your programme coordinator.
