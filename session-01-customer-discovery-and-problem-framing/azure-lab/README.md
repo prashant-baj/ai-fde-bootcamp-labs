@@ -17,6 +17,65 @@
 
 > **Use the lab account, never your work or personal account.** All Azure work in this programme happens in the lab subscription that vLabs gives you.
 
+## What you need before you start
+
+Check this list before session 1. If something is missing and you cannot install it yourself, raise a request with your IT team now: installs and firewall changes can take a few days. Part A checks most of it for you.
+
+### Software on your laptop
+
+| Software | Version | Needed for | If it is missing |
+| --- | --- | --- | --- |
+| Git | Any recent version | Cloning this repository and your group's repository | [git-scm.com](https://git-scm.com/downloads) |
+| Python | 3.11 or later, with `venv` and `pip` | The readiness checks, then every lab's code | [python.org](https://www.python.org/downloads/). On Windows, tick *Add python.exe to PATH* |
+| Azure CLI | Any recent version | Signing in to Azure, and every Azure lab | [Install the Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli). Usually needs your IT team on a managed laptop |
+| Azure DevOps extension for the Azure CLI | Any | Checking your Azure DevOps project | `az extension add --name azure-devops` |
+| Visual Studio Code | Any recent version | Editing and running the labs (recommended) | [code.visualstudio.com](https://code.visualstudio.com) |
+| VS Code extensions | Python; GitHub Copilot and Copilot Chat | Running code; the AI assistant used in workshops | Install from the Extensions view in VS Code |
+| A terminal | Windows PowerShell 5.1 or later, or bash on macOS and Linux | Running the scripts | Built in |
+
+You do not need Docker on your laptop: container images are built in Azure. You do not need administrator rights after the software above is installed.
+
+### Accounts and access
+
+| Access | What it is | Where it comes from |
+| --- | --- | --- |
+| vLabs portal | Starts your lab and shows your lab account details: `loginId`, `loginpassword`, `eaTenantId`, `eaSubscriptionGuid` | The joining details from your programme coordinator |
+| Lab account (Microsoft Entra ID) | The account you sign in to Azure with, in the lab tenant. It may ask you to set up multi-factor authentication (MFA) the first time | vLabs, shown on the lab details page while the lab is running |
+| Azure subscription | Where your group's resources run | vLabs. The lab must be **running** to use it |
+| Azure DevOps | Your group's project, private repository and pipeline | Your programme coordinator adds your lab account before session 3 |
+| GitHub Copilot | The AI assistant in VS Code | Your organisation's Copilot licence. Sign in to it in VS Code |
+| This repository | Lab guides and scripts | Public on GitHub: no account needed to clone it |
+
+### Network access
+
+Your laptop must reach these sites, including through any company proxy or VPN. Part A tests the first group.
+
+| Site | Used for |
+| --- | --- |
+| `github.com` | Cloning this repository |
+| `pypi.org`, `files.pythonhosted.org` | Installing Python packages |
+| `login.microsoftonline.com` | Signing in with your lab account |
+| `portal.azure.com`, `management.azure.com` | The Azure portal and the Azure CLI |
+| `ai.azure.com` | Microsoft Foundry, where the models run |
+| `dev.azure.com` | Azure DevOps |
+| The vLabs portal | Starting your lab (address in your joining details) |
+
+From session 3 your code also calls the Azure services directly. Ask your IT team to allow these domains if your network filters traffic:
+
+| Domain | Service |
+| --- | --- |
+| `*.openai.azure.com`, `*.cognitiveservices.azure.com` | Azure OpenAI and Document Intelligence |
+| `*.search.windows.net` | Azure AI Search |
+| `*.blob.core.windows.net` | Azure Storage |
+| `*.azurecr.io` | Azure Container Registry |
+| `*.azurecontainerapps.io` | Your deployed app on Azure Container Apps |
+
+### On your laptop, you must be allowed to
+
+- Run PowerShell scripts with `-ExecutionPolicy Bypass`, or set the policy for your own user (Part C shows how).
+- Create a Python virtual environment and install packages with `pip`.
+- Open a browser window for Microsoft sign-in, and complete MFA on your phone if the lab tenant asks for it.
+
 ---
 
 ## Part A: check your laptop (10 min)
