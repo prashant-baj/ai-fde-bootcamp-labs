@@ -8,3 +8,5 @@ Copy each template into **your group's repository** at the path shown, then fill
 | [questions.md](questions.md) | `discovery/questions.md` | Your first eight questions for the client. |
 | [problem-statement.md](problem-statement.md) | `discovery/problem-statement.md` | A first draft tonight; five parts. No technology names. |
 | [judgement-log.md](judgement-log.md) | `judgement-log.md` | Started tonight; every session adds lines. Nothing is deleted. |
+
+To see them filled in, look at the [Meridian Freight examples](../examples/).

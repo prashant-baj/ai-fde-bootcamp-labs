@@ -43,7 +43,7 @@ Roles rotate at each phase of the programme.
 
 ## Hand in
 
-[`evidence-log.md`](../templates/evidence-log.md), [`questions.md`](../templates/questions.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed to your group's repository.
+[`evidence-log.md`](../templates/evidence-log.md), [`questions.md`](../templates/questions.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed to your group's repository. To see what good looks like, read the [Meridian Freight examples](../examples/).
 
 ## Debrief
 

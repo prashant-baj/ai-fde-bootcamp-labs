@@ -7,6 +7,7 @@
 | **Phase** | Design |
 | **Workshop** | [Meet your group and your case](workshop/) |
 | **Templates** | [Evidence log, questions, problem statement, judgement log](templates/) |
+| **Examples** | [The same outputs, filled in for Meridian Freight](examples/) |
 | **Azure lab** | [Readiness: laptop, vLabs sign-in, Azure access](azure-lab/) (18 min) |
 
 ## By the end of the session you can
