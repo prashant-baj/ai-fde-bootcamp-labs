@@ -8,14 +8,14 @@ Meridian Freight is a mid-sized logistics company moving freight for business cu
 
 ## The files
 
-They sit where they would in your group's repository.
+They sit where they would in your group's repository. Read them in the order the group writes them.
 
-| File | What it shows |
-| --- | --- |
-| [discovery/evidence-log.md](discovery/evidence-log.md) | Claims from the case, each labelled observed, believed or assumed, with the follow-up that would settle it |
-| [discovery/questions.md](discovery/questions.md) | The first eight questions for the client, each aimed at a role and a thread |
-| [discovery/problem-statement.md](discovery/problem-statement.md) | A first-draft problem statement that someone could disagree with |
-| [judgement-log.md](judgement-log.md) | The session 1 section: Opportunity and Trust only |
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | [discovery/questions.md](discovery/questions.md) | After reading the case: the first eight questions for the client, each aimed at a role and a thread |
+| 2 | [discovery/evidence-log.md](discovery/evidence-log.md) | Claims from the case, each labelled observed, believed or assumed, and the question that would settle it |
+| 3 | [discovery/problem-statement.md](discovery/problem-statement.md) | A first-draft problem statement, built from the evidence log, that someone could disagree with |
+| 4 | [judgement-log.md](judgement-log.md) | The session 1 section: Opportunity and Trust only, pointing to evidence-log rows |
 
 ## What to notice
 

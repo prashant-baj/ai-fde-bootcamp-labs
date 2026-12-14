@@ -30,10 +30,10 @@
 
 ## What you hand in
 
-`discovery/evidence-log.md`, `discovery/questions.md`, a first-draft `discovery/problem-statement.md`, and the first two lines (Opportunity and Trust) of `judgement-log.md`, committed to your group's repository.
+`discovery/questions.md`, `discovery/evidence-log.md`, a first-draft `discovery/problem-statement.md`, and the first two lines (Opportunity and Trust) of `judgement-log.md`, committed to your group's repository.
 
 ## Before session 2
 
-- Evidence log, questions and first-draft problem statement committed. Your questions go to the client at the start of session 2.
+- Questions, evidence log and first-draft problem statement committed. Your questions go to the client at the start of session 2.
 - One line per group: which part of your client's problem probably needs no AI at all.
 - Anything red in the readiness lab: send the FAIL lines to your programme coordinator.

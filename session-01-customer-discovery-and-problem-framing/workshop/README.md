@@ -1,20 +1,20 @@
 # Session 1 workshop: meet your group and your case
 
-**Time:** 40 minutes. **Output:** a group that knows each other, a case read closely, and the first questions for your client.
+**Time:** 45 minutes. **Output:** a group that knows each other, a case read closely, and the first questions for your client.
 
-Your group receives its case study tonight. You do not interview the client tonight: you get to know each other and the case, and write the questions you will put to the client in the next session. The mentor plays the client, and answers come only to what you ask.
+Your group receives its case study today. You do not interview the client today: you get to know each other and the case, and write the questions you will put to the client in the next session. The mentor plays the client, and answers come only to what you ask.
 
 ## Steps
 
 | # | Step | Time | How |
 | --- | --- | --- | --- |
-| 1 | Meet your group | 8 min | What you have built, what you are best at, what you want to learn. Pick first roles |
+| 1 | Meet your group | 10 min | What you have built, what you are best at, what you want to learn. Pick first roles |
 | 2 | Read your case study aloud | 10 min | Take turns. Mark anything that surprises you or does not add up |
 | 3 | Sort what you read | 8 min | Symptom, problem, request, constraint. Who wants what? |
-| 4 | Start your evidence log | 8 min | One row per claim in the case. Observed, believed or assumed |
-| 5 | First questions, first draft | 6 min | Eight questions for the client; the problem in one paragraph |
+| 4 | Write your first questions | 8 min | Eight questions for the client, each for a named role |
+| 5 | Evidence log, then a first draft | 9 min | One row per claim, labelled; the problem in one paragraph |
 
-**One rule:** do not solve yet. No models and no architecture tonight. Tonight is about your client and each other.
+**One rule:** do not solve yet. No models and no architecture today. Today is about your client and each other.
 
 ## Starting well
 
@@ -43,7 +43,7 @@ Roles rotate at each phase of the programme.
 
 ## Hand in
 
-[`evidence-log.md`](../templates/evidence-log.md), [`questions.md`](../templates/questions.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed to your group's repository. To see what good looks like, read the [Meridian Freight examples](../examples/).
+[`questions.md`](../templates/questions.md), [`evidence-log.md`](../templates/evidence-log.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed to your group's repository. To see what good looks like, read the [Meridian Freight examples](../examples/).
 
 ## Debrief
 
