@@ -118,11 +118,11 @@ def check_models(c: dict) -> None:
     from azure.identity import AzureCliCredential, get_bearer_token_provider
     from openai import AzureOpenAI
 
-    client = AzureOpenAI(azure_endpoint=c["openai_endpoint"], api_version=c.get("api_version") or "2024-10-21",
+    client = AzureOpenAI(azure_endpoint=c["openai_endpoint"], api_version=c.get("api_version") or "2025-04-01-preview",
                          azure_ad_token_provider=get_bearer_token_provider(AzureCliCredential(), COGNITIVE_SCOPE))
     if is_set(c.get("chat_deployment")):
         try:
-            r = client.chat.completions.create(model=c["chat_deployment"], max_tokens=5,
+            r = client.chat.completions.create(model=c["chat_deployment"],
                                                messages=[{"role": "user", "content": "Reply with: ready"}])
             record("models", "Chat model call (keyless)", "PASS",
                    f"{r.usage.prompt_tokens} in / {r.usage.completion_tokens} out tokens")
@@ -133,7 +133,7 @@ def check_models(c: dict) -> None:
                       "required": ["ok"], "properties": {"ok": {"type": "boolean"}}}}
             tool = [{"type": "function", "function": {"name": "noop", "description": "unused",
                      "parameters": {"type": "object", "properties": {}}}}]
-            r = client.chat.completions.create(model=c["chat_deployment"], max_tokens=20, tools=tool,
+            r = client.chat.completions.create(model=c["chat_deployment"], tools=tool,
                                                response_format={"type": "json_schema", "json_schema": schema},
                                                messages=[{"role": "user", "content": "Return ok true."}])
             json.loads(r.choices[0].message.content or "{}")

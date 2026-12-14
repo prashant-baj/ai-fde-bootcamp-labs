@@ -45,7 +45,7 @@ from pathlib import Path
 
 TAG = "purpose=readiness-test"
 results: list[tuple[str, str, str, str]] = []
-CHAT_MODEL = ("gpt-4o-mini", "2024-07-18")  # small, widely available; override with --model name:version
+CHAT_MODEL = ("gpt-5.4-mini", "2026-03-17")  # small GPT-5 family model; override with --model name:version
 
 
 def record(area: str, check: str, status: str, detail: str = "") -> None:
@@ -274,13 +274,12 @@ def full_openai(rg: str, loc: str, oid: str | None, upn: str, model: tuple[str, 
         record("models", "Keyless chat call", "SKIP", "needs the data role above")
         return
     endpoint = acc.get("properties", {}).get("endpoint", f"https://{name}.openai.azure.com/").rstrip("/")
-    body = json.dumps({"messages": [{"role": "user", "content": "Reply with the single word: ready"}],
-                       "max_tokens": 5})
+    body = json.dumps({"messages": [{"role": "user", "content": "Reply with the single word: ready"}]})
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         f.write(body); path = f.name
     try:
         ok, out = retry(lambda: az("rest", "--method", "post", "--resource", "https://cognitiveservices.azure.com",
-                                   "--url", f"{endpoint}/openai/deployments/chat/chat/completions?api-version=2024-10-21",
+                                   "--url", f"{endpoint}/openai/deployments/chat/chat/completions?api-version=2025-04-01-preview",
                                    "--body", f"@{path}", "--headers", "Content-Type=application/json"), seconds=300)
     finally:
         os.unlink(path)

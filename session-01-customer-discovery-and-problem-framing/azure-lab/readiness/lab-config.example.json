@@ -10,7 +10,7 @@
   "openai_endpoint": "https://<resource>.openai.azure.com",
   "chat_deployment": "<chat deployment name>",
   "embedding_deployment": "<embedding deployment name>",
-  "api_version": "2024-10-21",
+  "api_version": "2025-04-01-preview",
 
   "search_endpoint": "https://<service>.search.windows.net",
   "document_intelligence_endpoint": "https://<resource>.cognitiveservices.azure.com",

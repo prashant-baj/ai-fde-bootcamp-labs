@@ -89,7 +89,7 @@ Step 3 skips anything not yet in `lab-config.json`. Step 4 needs no group detail
 | `... --full --include-free-tiers` | Also creates a free AI Search service and a free Document Intelligence resource. Skipped if the subscription already has one, because only one free one of each is allowed | adds about 5 min |
 | `python readiness/4-test-provision.py --cleanup` | Deletes test resource groups left behind by an interrupted run | 1 min |
 
-Other options: `--policies` (list the Azure Policy rules on the subscription: allowed regions, services and SKUs), `--location <region>` (default `eastus2`, or `location` in `lab-config.json`), `--model name:version` (default `gpt-4o-mini:2024-07-18`), `--keep` (do not delete, to inspect in the portal; then run `--cleanup`).
+Other options: `--policies` (list the Azure Policy rules on the subscription: allowed regions, services and SKUs), `--location <region>` (default `eastus2`, or `location` in `lab-config.json`), `--model name:version` (default `gpt-5.4-mini:2026-03-17`), `--keep` (do not delete, to inspect in the portal; then run `--cleanup`).
 
 - Everything is tagged `purpose=readiness-test`. Azure OpenAI and Document Intelligence resources are purged after deletion, so they do not hold names or quota.
 - A `WARN` on *Grant yourself ...* means your lab account cannot assign roles. That is a normal lab restriction: the programme coordinator assigns data roles to your group's resources instead. Tell your programme coordinator.
