@@ -4,7 +4,7 @@ These are filled-in versions of the session 1 templates for **Meridian Freight**
 
 ## The Meridian Freight scenario
 
-Meridian Freight is a mid-sized logistics company moving freight for business customers. Its customer service team answers a shared email inbox. The Head of Customer Service has asked: **"Put a GenAI chatbot on our customer inbox."** Replies are slow, customers escalate, and two large accounts mentioned it at their last renewal. Shipment status lives in the transport management system, which IT will not change this year.
+Start with the one-page client brief: **[meridian-freight-case-study.md](meridian-freight-case-study.md)**. It is written in the same format as your group's case study. In short: a mid-sized logistics company whose Head of Customer Service has asked for "a GenAI chatbot on our customer inbox".
 
 ## The files
 
@@ -12,6 +12,7 @@ They sit where they would in your group's repository. Read them in the order the
 
 | Step | File | What it shows |
 | --- | --- | --- |
+| 0 | [meridian-freight-case-study.md](meridian-freight-case-study.md) | The client brief the group reads first |
 | 1 | [discovery/questions.md](discovery/questions.md) | After reading the case: the first eight questions for the client, each aimed at a role and a thread |
 | 2 | [discovery/evidence-log.md](discovery/evidence-log.md) | Claims from the case, each labelled observed, believed or assumed, and the question that would settle it |
 | 3 | [discovery/problem-statement.md](discovery/problem-statement.md) | A first-draft problem statement, built from the evidence log, that someone could disagree with |

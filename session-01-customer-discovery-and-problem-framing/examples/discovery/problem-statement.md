@@ -8,7 +8,7 @@ Meridian Freight, first draft, session 1. Written from the case study only; to b
 | **What happens today** | Agents open three systems to answer one status email (believed, evidence log #3) |
 | **Evidence** (with its label) | Believed: most emails are status questions (#1). Believed: replies are slow and customers escalate (#4) |
 | **Why it matters** | Two large accounts raised slow replies at renewal (#5); renewals are what the Head of Customer Service is judged on |
-| **What makes it hard** | The transport management system cannot change this year (IT lead, #6) |
+| **What makes it hard** | The transport management system cannot change this year (IT, #6) |
 | **Could be wrong if** | Most emails are claims or complaints, not status · agents already answer from one screen · customers escalate for reasons other than speed |
 
 ## The statement, in one paragraph
