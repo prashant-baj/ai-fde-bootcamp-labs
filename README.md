@@ -16,7 +16,7 @@ Each session has its own folder:
 | Session | Concepts | Workshop | Azure lab |
 | --- | --- | --- | --- |
 | [1. Customer discovery and problem framing](session-01-customer-discovery-and-problem-framing/) | The role, the AI solution loop, discovery when the ask is "add AI" | Meet your group and your case | [Readiness: laptop, vLabs sign-in, Azure access](session-01-customer-discovery-and-problem-framing/azure-lab/) |
-| 2. Problem decomposition and scoping | Issue trees, the AI-suitability test, value, cost and risk | Talk to your client; a brief they can sign | None |
+| 2. Problem decomposition and scoping | Issue trees and problem hypotheses; which tasks deserve an AI model (an LLM or an ML model); value, cost and risk | Talk to your client; three activities: issue tree, task scorecard, brief | None |
 | 3. Prompting, tools and a first deployed endpoint | How an LLM behaves, prompts, structured output, tools | One task deployed | Your first deployed endpoint |
 | 4. RAG architecture, ingestion and indexing | Retrieval, ingestion, metadata and access, citations | Searchable documents, honest answers | Grounding answers in documents |
 
