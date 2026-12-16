@@ -50,4 +50,4 @@ Session 3 is the first session where you build and deploy on Azure.
 
 - `brief.md` committed, and the one task you will build first chosen.
 - Your laptop and lab account green: re-run Parts B and C of the [session 1 readiness lab](../session-01-customer-discovery-and-problem-framing/azure-lab/).
-- Your group's private repository cloned.
+- Your group's project folder on the group laptop, with `git init` done.

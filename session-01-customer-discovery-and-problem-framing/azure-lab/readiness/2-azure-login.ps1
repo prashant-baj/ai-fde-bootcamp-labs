@@ -84,7 +84,8 @@ if ($All) {
     foreach ($k in $fields.Keys) { Ask $cfg $k $fields[$k] | Out-Null }
 }
 
-$cfg | ConvertTo-Json -Depth 5 | Set-Content $ConfigPath -Encoding UTF8
+# Windows PowerShell 5.1 escapes < > ' & as \u003c and so on: write them back as plain characters.
+($cfg | ConvertTo-Json -Depth 5) -replace '\\u003c','<' -replace '\\u003e','>' -replace '\\u0027',"'" -replace '\\u0026','&' | Set-Content $ConfigPath -Encoding UTF8
 Write-Host "Saved to $ConfigPath (no password)." -ForegroundColor Green
 
 # --- Sign in --------------------------------------------------------------

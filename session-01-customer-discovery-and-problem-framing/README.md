@@ -24,13 +24,13 @@
 | 1. Why this role exists | Why do so many AI demos never reach production? | A model gives a fluent answer to anything; fluency is not correctness. The client is short of owners, not demos. Whoever deploys AI owns what it says |
 | 2. What you own | What does owning an AI solution end to end mean? | The loop: discover, frame, build, prove, run, realise value. The five judgement threads: Opportunity, Approach, Evidence, Economics, Trust. Recommend is not decide: where a person must stay in the loop |
 | 3. Discovery for AI | What do I do when the ask is "add AI"? | Symptom, problem, solution in disguise, constraint. Ask what happens, not what they want. Laddering and silence. Seven AI discovery questions. Label every answer: observed, believed or assumed |
-| 4. Your case, how we work | How does the programme run? | One case per group until the final defence. One artefact per session, committed to your repository. The stack and tools |
+| 4. Your case, how we work | How does the programme run? | One case per group until the final defence. One artefact per session, committed in your group's local project folder. The stack and tools |
 
 **Takeaway:** ask before you build.
 
 ## What you hand in
 
-`discovery/questions.md`, `discovery/evidence-log.md`, a first-draft `discovery/problem-statement.md`, and the first two lines (Opportunity and Trust) of `judgement-log.md`, committed to your group's repository.
+`discovery/questions.md`, `discovery/evidence-log.md`, a first-draft `discovery/problem-statement.md`, and the first two lines (Opportunity and Trust) of `judgement-log.md`, committed in your group's local project folder.
 
 ## Before session 2
 

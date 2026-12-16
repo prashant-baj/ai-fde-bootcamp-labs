@@ -8,7 +8,7 @@ Start with the one-page client brief: **[meridian-freight-case-study.md](meridia
 
 ## The files
 
-They sit where they would in your group's repository. Read them in the order the group writes them.
+They sit where they would in your group's project folder. Read them in the order the group writes them.
 
 | Step | File | What it shows |
 | --- | --- | --- |

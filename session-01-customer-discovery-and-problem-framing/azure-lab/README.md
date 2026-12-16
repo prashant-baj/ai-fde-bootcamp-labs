@@ -25,7 +25,7 @@ Check this list before session 1. If something is missing and you cannot install
 
 | Software | Version | Needed for | If it is missing |
 | --- | --- | --- | --- |
-| Git | Any recent version | Cloning this repository and your group's repository | [git-scm.com](https://git-scm.com/downloads) |
+| Git | Any recent version | Cloning this repository, and keeping your group's local project folder under version control | [git-scm.com](https://git-scm.com/downloads) |
 | Python | 3.11 or later, with `venv` and `pip` | The readiness checks, then every lab's code | [python.org](https://www.python.org/downloads/). On Windows, tick *Add python.exe to PATH* |
 | Azure CLI | Any recent version | Signing in to Azure, and every Azure lab | [Install the Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli). Usually needs your IT team on a managed laptop |
 | Azure DevOps extension for the Azure CLI | Any | Checking your Azure DevOps project | `az extension add --name azure-devops` |
@@ -42,7 +42,7 @@ You do not need Docker on your laptop: container images are built in Azure. You 
 | vLabs portal | Starts your lab and shows your lab account details: `loginId`, `loginpassword`, `eaTenantId`, `eaSubscriptionGuid` | The joining details from your programme coordinator |
 | Lab account (Microsoft Entra ID) | The account you sign in to Azure with, in the lab tenant. It may ask you to set up multi-factor authentication (MFA) the first time | vLabs, shown on the lab details page while the lab is running |
 | Azure subscription | Where your group's resources run | vLabs. The lab must be **running** to use it |
-| Azure DevOps | Your group's project, private repository and pipeline | Your programme coordinator adds your lab account before session 3 |
+| Azure DevOps | Not needed for now: group work stays in a local folder, deployed by hand | Your programme coordinator will say when it is needed |
 | GitHub Copilot | The AI assistant in VS Code | Your organisation's Copilot licence. Sign in to it in VS Code |
 | This repository | Lab guides and scripts | Public on GitHub: no account needed to clone it |
 
@@ -140,7 +140,7 @@ Answer the prompts:
 2. `loginId`, paste the **loginId**.
 3. `eaTenantId`, paste the **eaTenantId**.
 4. `eaSubscriptionGuid`, paste the **eaSubscriptionGuid**.
-5. Your group's details (resource group, endpoints, deployment names, Azure DevOps organisation, project, repository and pipeline): copy them from your programme coordinator's message. Press **Enter** to skip any you do not have yet.
+5. Your group's details (resource group, endpoints, deployment names, Azure DevOps details only if your coordinator sends them): copy them from your programme coordinator's message. Press **Enter** to skip any you do not have yet.
 
 The script saves these values to `readiness/lab-config.json`. You type the **loginpassword** only in the Microsoft sign-in window, never in the terminal. That file never leaves your laptop: git ignores it.
 
@@ -242,7 +242,7 @@ Each line starts with `PASS`, `FAIL`, `WARN` or `SKIP`, followed by the area and
 | docs | Azure AI Document Intelligence can read a document for you |
 | storage | You can list your case documents |
 | deploy | Your container registry and Container App exist, and the app has an identity |
-| devops | You can see the Azure DevOps project, your group's repository and pipeline |
+| devops | Optional, not needed for now: skipped unless Azure DevOps details are set |
 
 **Expected result:** no `FAIL` lines, and the last line says *Azure access ready*.
 
@@ -281,7 +281,7 @@ Your programme coordinator may ask one person per group to run the full version,
 - [ ] Part A: *Local tools ready*
 - [ ] Part B: signed in as your **loginId** on your **eaSubscriptionGuid**
 - [ ] Part C: *Azure access ready*, with no FAIL lines
-- [ ] You can clone your group's private repository from Azure DevOps
+- [ ] `git --version` works, so your group can commit in its local project folder
 
 If anything fails, send your programme coordinator the **FAIL lines only**. Never send your loginpassword, a token or a screenshot of the vLabs lab details page.
 

@@ -4,7 +4,7 @@ Five threads, one line each, every session: **what we believe now · the evidenc
 
 - Add a new dated section each session.
 - Never delete a line. To change a belief, add a revised line, such as **Opportunity · revised**.
-- Evidence points to something: an evidence-log row, a file in the repository, or a person by role.
+- Evidence points to something: an evidence-log row, a file in your project folder, or a person by role.
 
 Lines in angle brackets are examples from the shared Meridian Freight scenario: replace them with your case.
 

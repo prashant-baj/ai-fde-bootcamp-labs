@@ -1,6 +1,6 @@
 # Session 1 templates
 
-Copy each template into **your group's repository** at the path shown, then fill them in during the workshop, in this order. Examples in angle brackets use the shared Meridian Freight scenario; replace them with your case.
+Copy each template into **your group's project folder** at the path shown, then fill them in during the workshop, in this order. Examples in angle brackets use the shared Meridian Freight scenario; replace them with your case.
 
 | Step | Template | Copy to | Notes |
 | --- | --- | --- | --- |

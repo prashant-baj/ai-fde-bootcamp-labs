@@ -1,0 +1,6 @@
+{
+  "3310": {"customer_id": "CUST-ACME", "status": "In transit", "last_seen": "Nashik hub", "source": "transport system", "as_of": "2026-12-15T09:40:00+05:30"},
+  "4471": {"customer_id": "CUST-ACME", "status": "Delivered", "last_seen": "Pune, customer site", "source": "carrier portal", "as_of": "2026-12-14T16:05:00+05:30"},
+  "2290": {"customer_id": "CUST-BOLT", "status": "Delayed: weather", "last_seen": "Vapi checkpoint", "source": "transport system", "as_of": "2026-12-15T07:20:00+05:30"},
+  "5582": {"customer_id": "CUST-BOLT", "status": "Awaiting pickup", "last_seen": "Bhiwandi warehouse", "source": "warehouse system", "as_of": "2026-12-15T11:00:00+05:30"}
+}

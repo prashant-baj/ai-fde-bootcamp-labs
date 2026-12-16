@@ -1,0 +1,77 @@
+# Build, test and deploy your group's app to Azure Container Apps.
+# Copy this file to the root of your group's repository and set the variables below
+# (or link a variable group). No secrets live in this file: the service connection
+# uses workload identity federation, and the app reaches models with its managed identity.
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+variables:
+  serviceConnection: '<service-connection-name>'   # given by your programme coordinator
+  acrName: '<container-registry-name>'             # without .azurecr.io
+  resourceGroup: '<resource-group>'
+  containerApp: '<container-app-name>'
+  imageName: '<group-name>-app'
+  pythonVersion: '3.12'
+
+stages:
+- stage: Test
+  jobs:
+  - job: unit_tests
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: $(pythonVersion)
+    - script: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pytest -q --junitxml=test-results.xml
+      displayName: Unit tests (no Azure needed)
+    - task: PublishTestResults@2
+      condition: succeededOrFailed()
+      inputs:
+        testResultsFiles: test-results.xml
+
+# Session 15 adds an Evaluate stage here: run the golden set and fail the build
+# if quality drops below your agreed threshold.
+
+- stage: Deploy
+  dependsOn: Test
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - job: build_and_deploy
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - task: AzureCLI@2
+      displayName: Build image in the registry
+      inputs:
+        azureSubscription: $(serviceConnection)
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          az acr build --registry $(acrName) \
+            --image $(imageName):$(Build.BuildId) \
+            --image $(imageName):latest .
+    - task: AzureCLI@2
+      displayName: Deploy to Container Apps
+      inputs:
+        azureSubscription: $(serviceConnection)
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          az containerapp update \
+            --name $(containerApp) \
+            --resource-group $(resourceGroup) \
+            --image $(acrName).azurecr.io/$(imageName):$(Build.BuildId)
+          FQDN=$(az containerapp show -n $(containerApp) -g $(resourceGroup) \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          echo "Deployed: https://$FQDN"
+          curl -fsS "https://$FQDN/health" && echo

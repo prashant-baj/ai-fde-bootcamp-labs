@@ -2,7 +2,7 @@
 
 Hands-on labs for an Azure and Microsoft Foundry based programme on building enterprise AI applications end to end: from a vague request to a working, evaluated, costed solution.
 
-This repository is **reference material**. Clone it, read the lab guide for the session, and copy the starter into **your group's own private repository**. Do not push your group's work here.
+This repository is **reference material**. Clone or download it, read the lab guide for the session, and copy the templates and starter into **your group's project folder**: a local folder on one group member's laptop, kept under local `git`. Group work stays local. Do not push it anywhere, here or to any other remote.
 
 ## Sessions
 
@@ -10,7 +10,7 @@ Each session has its own folder:
 
 - **`README.md`**: what the session covers, what you will be able to do, and what you hand in.
 - **`workshop/`**: how the workshop runs, step by step, with timings, rules and debrief questions.
-- **`templates/`**: the output templates you copy into your group's repository.
+- **`templates/`**: the output templates you copy into your group's project folder.
 - **`azure-lab/`**: the hands-on Azure lab, with a starter where the lab has code.
 
 | Session | Concepts | Workshop | Azure lab |

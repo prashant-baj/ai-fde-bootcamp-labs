@@ -1,6 +1,6 @@
 # Session 2 templates
 
-Copy each template into **your group's repository** at the path shown, then fill each one in during its activity: one template per activity. Examples in angle brackets use the shared Meridian Freight scenario; replace them with your case.
+Copy each template into **your group's project folder** at the path shown, then fill each one in during its activity: one template per activity. Examples in angle brackets use the shared Meridian Freight scenario; replace them with your case.
 
 | Activity | Template | Copy to | Notes |
 | --- | --- | --- | --- |

@@ -72,7 +72,7 @@ Options: `--write-tests` (also create and delete a test search index), `--only d
 | docs | Azure AI Document Intelligence can analyse a document for you |
 | storage | You can list your case documents in Blob Storage |
 | deploy | Your container registry and Container App are visible, and the app has a managed identity |
-| devops | You can see the Azure DevOps project, your group's repository and pipeline |
+| devops | Optional, not needed for now: skipped unless Azure DevOps details are set |
 
 - Values left as `<...>` in `lab-config.json` are skipped, so you can run step 3 early and again when you have more details.
 - Re-test one area with `--only`, for example `--only devops,search`.

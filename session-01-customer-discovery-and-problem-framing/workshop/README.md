@@ -21,7 +21,7 @@ Your group receives its case study today. You do not interview the client today:
 **As a group**
 - Hear everyone's background: application, data, product, infrastructure. You need all of it.
 - Mix skills across roles. The data engineer will lead a client conversation too.
-- Agree how you work: channel, repository, when you meet between sessions.
+- Agree how you work: channel, whose laptop holds the group's project folder, when you meet between sessions.
 - Rotate the voice. Somebody new presents each time.
 
 **With the case**
@@ -43,7 +43,7 @@ Roles rotate at each phase of the programme.
 
 ## Hand in
 
-[`questions.md`](../templates/questions.md), [`evidence-log.md`](../templates/evidence-log.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed to your group's repository. To see what good looks like, read the [Meridian Freight examples](../examples/).
+[`questions.md`](../templates/questions.md), [`evidence-log.md`](../templates/evidence-log.md), a first-draft [`problem-statement.md`](../templates/problem-statement.md), and the Opportunity and Trust lines of [`judgement-log.md`](../templates/judgement-log.md), committed in your group's local project folder. To see what good looks like, read the [Meridian Freight examples](../examples/).
 
 ## Debrief
 
