@@ -47,7 +47,8 @@ try:
     ok(f"Address found for {host}")
 except OSError:
     fail(f"Cannot find the address of {host}",
-         "check the endpoint in .env. If it is right, run: ipconfig /flushdns  then try again; "
+         "check the endpoint in .env. If it is right, the name may be new: wait 5 minutes and try again, "
+         "or run ipconfig /flushdns in a terminal opened with Run as administrator; "
          f"if it still fails, run: nslookup {host} 8.8.8.8  (an answer there means your router's DNS is stale: "
          "wait 15 minutes, restart the router, or use a phone hotspot).")
 

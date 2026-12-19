@@ -35,11 +35,13 @@ Your prompt now starts with `(.venv)`, and the last line says `passed`. The test
 ## 3. Sign in to Azure (2 min)
 
 ```powershell
-az config set core.enable_broker_on_windows=false
+az config set core.enable_broker_on_windows=false   # sign in through the browser, not the Windows account broker (once per laptop)
 az login
 ```
 
 A browser opens. Sign in with your lab user, then press Enter in PowerShell to keep the lab subscription.
+
+**What the first line does:** on Windows, `az login` normally signs in through the Windows account broker (Web Account Manager), the same pop-up Office uses. With lab accounts that pop-up can pick the wrong account and fails on the lab's MFA prompt. The setting makes `az login` use the browser instead. It is saved in your Azure CLI settings, so you need it once per laptop, and it changes nothing in Azure. To undo it: `az config set core.enable_broker_on_windows=true`.
 
 ## 4. Create your model and `.env` (6 min)
 
@@ -89,7 +91,7 @@ python scripts\try.py --customer CUST-ACME --email "Where is 4471? The carton lo
 | --- | --- |
 | `running scripts is disabled on this system` | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then the command again |
 | `AADSTS50076` or *multi-factor authentication* | Step 4: `az logout`, then the `az login ... --claims-challenge ...` line from the error |
-| `check_model.py`: *Cannot find the address* | Run `ipconfig /flushdns`, wait a minute, try again. Still failing: use a phone hotspot for a few minutes |
+| `check_model.py`: *Cannot find the address* | The name is new and your laptop remembers it as missing. Wait 5 minutes and try again. To clear it at once, run `ipconfig /flushdns` in a terminal opened with **Run as administrator** (it says *requires elevation* in a normal one). Still failing: use a phone hotspot for a few minutes |
 | `check_model.py`: *Deployment not found* | Wait 3 minutes after creating it, then try again |
 | `check_model.py`: *Your sign-in may not call this model* | `az logout`, `az login`, try again. Still failing: tell your programme coordinator |
 | `try.py`: *actively refused it* | Terminal 1 is not running the app: start `uvicorn` there |

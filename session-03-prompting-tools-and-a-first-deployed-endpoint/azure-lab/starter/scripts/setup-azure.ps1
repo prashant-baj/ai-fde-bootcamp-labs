@@ -75,5 +75,5 @@ Write-Host "wrote $envPath"
 if ($WithKey) { Write-Host "it holds the API key: never commit it, paste it or share a screenshot of it" -ForegroundColor Yellow }
 else { Write-Host "keyless: the app uses your az login, no key needed" -ForegroundColor Green }
 
-ipconfig /flushdns | Out-Null
+ipconfig /flushdns 2>&1 | Out-Null   # needs administrator on some laptops; harmless if refused
 Write-Host "`nNext: python scripts\check_model.py   (wait 2 to 3 minutes if the deployment was just created)" -ForegroundColor Cyan
