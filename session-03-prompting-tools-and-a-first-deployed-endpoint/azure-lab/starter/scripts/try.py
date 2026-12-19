@@ -15,4 +15,8 @@ p.add_argument("--email", required=True)
 a = p.parse_args()
 r = httpx.post(f"{a.url.rstrip('/')}/triage", json={"customer_id": a.customer, "email_text": a.email}, timeout=60)
 print(r.status_code)
-print(json.dumps(r.json(), indent=2))
+try:
+    print(json.dumps(r.json(), indent=2))
+except ValueError:
+    print(r.text or "(empty response)")
+    print("The app did not return JSON: read the last lines in the terminal running uvicorn.")

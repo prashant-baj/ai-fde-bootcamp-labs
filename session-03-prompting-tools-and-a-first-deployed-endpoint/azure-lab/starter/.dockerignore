@@ -1,5 +1,9 @@
 .env
+.env.bak
 .venv
 __pycache__
 logs
 tests
+scripts
+deployed-url.txt
+.git

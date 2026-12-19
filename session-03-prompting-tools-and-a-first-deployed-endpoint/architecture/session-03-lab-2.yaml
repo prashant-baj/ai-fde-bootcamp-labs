@@ -1,0 +1,32 @@
+# Session 3, lab 2: in Azure Container Apps. Re-render: archdiagrams render session-03-lab-2.yaml -o session-03-lab-2.pptx
+theme: default
+size: [14, 6.2]
+slide:
+  title: "Session 3, lab 2: the same app, running in Azure"
+  eyebrow: Architecture so far
+  caption: "Your laptop only deploys and calls. The app runs in the Container App and calls the model with the key from its secret."
+elements:
+  - zone: {id: idz, at: [0, 4.4, 4.6, 1.8], label: Microsoft Entra ID, color: purple}
+  - card: {id: user, at: [0.2, 4.9, 4.2, 1.0], icon: azure/identity/entra-managed-identities, title: Your lab user, sub: "az login · MFA · used to deploy", color: purple}
+  - zone: {id: lap, at: [0, 0, 4.6, 4.0], label: "Your laptop", color: teal}
+  - card: {id: dpl, at: [0.2, 2.5, 4.2, 1.05], icon: general/code, title: Deploy script, sub: "deploy-azure.ps1 · after every change", color: teal}
+  - card: {id: you, at: [0.2, 0.6, 4.2, 1.05], icon: general/laptop, title: "You, or anyone with the URL", sub: "try.py --url", color: teal}
+  - zone: {id: sub, at: [5.0, 0, 9.0, 6.2], label: "Azure subscription · resource group rg-fde-group-a", color: blue}
+  - zone: {id: capz, at: [5.2, 0.45, 4.7, 4.1], label: "Container App · app-fde-group-a", color: blue}
+  - card: {id: app, at: [5.4, 0.95, 4.3, 1.0], icon: general/code, title: Triage app, sub: "app/ · prompts/ · data/", color: blue}
+  - card: {id: data, at: [5.4, 2.2, 2.05, 0.95], icon: general/database, title: Mock data, sub: tool, color: blue}
+  - card: {id: log, at: [7.65, 2.2, 2.05, 0.95], icon: general/logs, title: Usage log, sub: app logs, color: blue}
+  - card: {id: sec, at: [5.4, 3.4, 4.3, 0.95], icon: azure/security/key-vaults, title: "Secret: aoai-key", sub: "the app's key to the model", color: blue}
+  - card: {id: acr, at: [5.2, 4.95, 4.7, 1.0], icon: azure/compute/container-registries, title: Container registry, sub: "builds the image from your Dockerfile", color: blue}
+  - zone: {id: aoai, at: [10.2, 0.45, 3.65, 5.55], label: "Azure OpenAI in Foundry", color: orange}
+  - card: {id: dep, at: [10.4, 0.95, 3.25, 1.0], icon: azure/aimachinelearning/azure-openai, title: "Model deployment: chat", sub: "hosted by Azure OpenAI", color: orange}
+  - card: {id: model, at: [10.4, 2.6, 3.25, 1.0], icon: azure/aimachinelearning/ai-studio, title: "Model: gpt-5.4-mini", sub: "does the language work", color: orange}
+  - arrow: {from: user.t, to: dpl.b, color: purple, dashed: true, label: "sign in"}
+  - arrow: {from: dpl.r, to: acr.l, color: teal, label: "A build + deploy"}
+  - arrow: {from: acr.t@0.9, to: capz.b@0.9, color: blue, label: "B run"}
+  - arrow: {from: you.r, to: app.l, color: teal, label: "1 call"}
+  - arrow: {from: sec.t, to: app.b, color: blue, dashed: true, label: "2 key"}
+  - arrow: {from: app.r, to: dep.l, color: orange, label: "3 prompt"}
+  - arrow: {from: dep.b, to: model.t, color: orange}
+  - arrow: {from: app.b@0.15, to: data.t@0.3, color: blue, label: "4 tool"}
+  - arrow: {from: app.b@0.85, to: log.t@0.7, color: blue, label: "5 log"}

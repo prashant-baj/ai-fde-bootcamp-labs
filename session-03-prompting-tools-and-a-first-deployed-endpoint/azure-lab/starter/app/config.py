@@ -11,6 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+try:  # read .env from the starter folder, so plain `uvicorn app.main:app` works
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
+except ImportError:  # python-dotenv not installed: use --env-file or set the variables yourself
+    pass
+
 
 @dataclass(frozen=True)
 class Settings:

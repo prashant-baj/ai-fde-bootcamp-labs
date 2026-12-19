@@ -37,6 +37,10 @@ def triage_email(req: TriageRequest) -> TriageResponse:
         result, usage = triage(req.email_text, req.customer_id)
     except RuntimeError as e:  # configuration problems
         raise HTTPException(status_code=500, detail=str(e)) from e
+    except Exception as e:  # sign-in, network or model errors: say which, so the caller can act
+        cause = e.__cause__ or e.__context__
+        why = f" (cause: {type(cause).__name__}: {str(cause)[:200]})" if cause else ""
+        raise HTTPException(status_code=502, detail=f"{type(e).__name__}: {str(e)[:300]}{why}") from e
     return TriageResponse(
         triage=result,
         prompt_version=settings.prompt_version,

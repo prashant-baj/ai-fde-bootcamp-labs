@@ -1,0 +1,26 @@
+# Session 3, lab 1: on your laptop. Re-render: archdiagrams render session-03-lab-1.yaml -o session-03-lab-1.pptx
+theme: default
+size: [14, 6.2]
+slide:
+  title: "Session 3, lab 1: your slice, running on your laptop"
+  eyebrow: Architecture so far
+  caption: "Only the model runs in Azure. The app signs in keyless with your az login. Numbers follow one request."
+elements:
+  - zone: {id: idz, at: [0, 0, 5.0, 1.8], label: Microsoft Entra ID, color: purple}
+  - card: {id: user, at: [0.25, 0.5, 4.55, 1.0], icon: azure/identity/entra-managed-identities, title: Your lab user, sub: "az login · MFA · keyless", color: purple}
+  - zone: {id: lap, at: [0, 2.2, 5.0, 4.0], label: "Your laptop · group project folder", color: teal}
+  - card: {id: you, at: [0.25, 2.75, 2.0, 1.05], icon: general/laptop, title: You, sub: try.py, color: teal}
+  - card: {id: app, at: [2.75, 2.75, 2.05, 1.05], icon: general/code, title: Triage app, sub: "uvicorn · app/", color: teal}
+  - card: {id: data, at: [0.25, 4.75, 2.0, 1.05], icon: general/database, title: Mock data, sub: "tool · read-only", color: teal}
+  - card: {id: log, at: [2.75, 4.75, 2.05, 1.05], icon: general/logs, title: Usage log, sub: "one line per call", color: teal}
+  - zone: {id: sub, at: [5.6, 0, 8.4, 6.2], label: "Azure subscription · resource group rg-fde-group-a", color: blue}
+  - zone: {id: aoai, at: [5.9, 2.2, 7.85, 3.8], label: "Azure OpenAI in Foundry · aoai-fde-group-a-xx", color: orange}
+  - card: {id: dep, at: [6.15, 2.75, 3.4, 1.05], icon: azure/aimachinelearning/azure-openai, title: "Model deployment: chat", sub: "hosted by Azure OpenAI", color: orange}
+  - card: {id: model, at: [10.1, 2.75, 3.4, 1.05], icon: azure/aimachinelearning/ai-studio, title: "Model: gpt-5.4-mini", sub: "does the language work", color: orange}
+  - note: {at: [5.9, 0.7, 7.8], text: "Nothing of yours runs in Azure yet: your code is on the laptop.", color: navy, italic: true}
+  - arrow: {from: you.r, to: app.l, color: teal, label: "1"}
+  - arrow: {from: user.b@0.76, to: app.t, color: purple, dashed: true, label: "2 token"}
+  - arrow: {from: app.r, to: dep.l, color: orange, label: "3 prompt + email"}
+  - arrow: {from: dep.r, to: model.l, color: orange}
+  - arrow: {from: app.b@0.2, to: data.t@0.8, color: teal, label: "4 tool"}
+  - arrow: {from: app.b@0.75, to: log.t@0.75, color: teal, label: "5 log"}

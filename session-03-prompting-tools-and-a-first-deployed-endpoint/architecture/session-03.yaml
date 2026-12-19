@@ -1,0 +1,34 @@
+# Session 3 architecture. Re-render: archdiagrams render session-03.yaml -o session-03.pptx
+theme: default
+size: [14, 6.2]
+slide:
+  title: "Session 3: one model, one tool, one app, deployed"
+  eyebrow: Architecture so far
+  caption: "Numbers follow one request. On your laptop the app signs in keyless with az login; the deployed app uses the key from its secret."
+elements:
+  - zone: {id: idz, at: [0, 0, 2.45, 1.8], label: Microsoft Entra ID, color: purple}
+  - card: {id: user, at: [0.2, 0.5, 2.05, 1.0], icon: azure/identity/entra-managed-identities, title: Your lab user, sub: "az login · MFA", color: purple}
+  - zone: {id: callz, at: [2.65, 0, 2.35, 1.8], label: "Callers", color: navy}
+  - card: {id: callers, at: [2.8, 0.5, 2.05, 1.0], icon: general/users, title: Anyone, sub: "with the URL", color: navy}
+  - zone: {id: lap, at: [0, 2.2, 5.0, 4.0], label: "Your laptop · group project folder", color: teal}
+  - card: {id: you, at: [0.25, 2.75, 2.0, 1.05], icon: general/laptop, title: You, sub: try.py, color: teal}
+  - card: {id: app, at: [2.75, 2.75, 2.05, 1.05], icon: general/code, title: Triage app, sub: "FastAPI · app/", color: teal}
+  - card: {id: log, at: [2.75, 4.75, 2.05, 1.05], icon: general/logs, title: Usage log, sub: "one line per call", color: teal}
+  - card: {id: data, at: [0.25, 4.75, 2.0, 1.05], icon: general/database, title: Mock data, sub: "tool · read-only", color: teal}
+  - zone: {id: sub, at: [5.6, 0, 8.4, 6.2], label: "Azure subscription · resource group rg-fde-group-a", color: blue}
+  - card: {id: capp, at: [5.85, 0.5, 3.0, 1.05], icon: azure/compute/container-apps, title: Container App, sub: app-fde-group-a, color: blue}
+  - card: {id: sec, at: [9.5, 0.5, 4.25, 1.05], icon: azure/security/key-vaults, title: "Secret: aoai-key", sub: "the deployed app's key", color: blue}
+  - card: {id: acr, at: [5.85, 4.9, 3.0, 1.05], icon: azure/compute/container-registries, title: Container registry, sub: "image, built for you", color: blue}
+  - zone: {id: aoai, at: [9.3, 2.2, 4.55, 3.8], label: "Azure OpenAI in Foundry", color: orange}
+  - card: {id: dep, at: [9.5, 2.75, 4.15, 1.05], icon: azure/aimachinelearning/azure-openai, title: "Model deployment: chat", sub: "hosted by Azure OpenAI", color: orange}
+  - card: {id: model, at: [9.5, 4.75, 4.15, 1.05], icon: azure/aimachinelearning/ai-studio, title: "Model: gpt-5.4-mini", sub: "does the language work", color: orange}
+  - arrow: {from: you.r, to: app.l, color: teal, label: "1"}
+  - arrow: {from: user.b@0.7, to: app.t@0.3, color: purple, dashed: true, label: "2 token"}
+  - arrow: {from: callers.r, to: capp.l, color: navy}
+  - arrow: {from: app.r, to: dep.l@0.6, color: orange, label: "3 prompt + email"}
+  - arrow: {from: app.b@0.2, to: data.t@0.8, color: teal, label: "4 tool"}
+  - arrow: {from: app.b@0.75, to: log.t@0.75, color: teal, label: "5 log"}
+  - arrow: {from: dep.b, to: model.t, color: orange}
+  - arrow: {from: acr.t, to: capp.b@0.3, color: blue, label: image}
+  - arrow: {from: sec.l, to: capp.r, color: blue, dashed: true}
+  - arrow: {from: capp.b@0.8, to: dep.l@0.2, color: orange, label: "with the key"}
