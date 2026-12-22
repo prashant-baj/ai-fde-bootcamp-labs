@@ -85,19 +85,34 @@ function Find-Existing($kind, $listArgs, $query = "[].name") {
 
 function Test-PublicDns($hostName) {
     # Ask public DNS over HTTPS, never this laptop's own resolver, so nothing wrong gets cached here.
+    # Returns 'yes', 'no', or 'blocked' when neither service can be reached (common on company networks).
+    $reached = $false
     foreach ($url in "https://dns.google/resolve?name=$hostName&type=A", "https://cloudflare-dns.com/dns-query?name=$hostName&type=A") {
         try {
             $r = Invoke-RestMethod $url -Headers @{ accept = 'application/dns-json' } -TimeoutSec 10
-            if ($r.Status -eq 0 -and $r.Answer) { return $true }
+            $reached = $true
+            if ($r.Status -eq 0 -and $r.Answer) { return 'yes' }
         } catch { }
     }
-    return $false
+    if ($reached) { return 'no' } else { return 'blocked' }
 }
 
+$script:DnsWaited = $false
 function Wait-PublicDns($hostName) {
+    if ($script:DnsWaited) { return }   # public DNS is blocked here and we already gave Azure time
     Write-Host -NoNewline "waiting for $hostName in public DNS "
     foreach ($i in 1..48) {
-        if (Test-PublicDns $hostName) { Write-Host ' ok' -ForegroundColor Green; return }
+        $state = Test-PublicDns $hostName
+        if ($state -eq 'yes') { Write-Host ' ok' -ForegroundColor Green; return }
+        if ($state -eq 'blocked') {
+            # This network blocks public DNS over HTTPS, so it cannot be asked. Give Azure's DNS time
+            # instead; check_model.py below retries if the name is still not there.
+            Write-Host ''
+            Write-Host 'public DNS cannot be reached from this network: waiting 90 seconds for Azure instead' -ForegroundColor Yellow
+            Start-Sleep -Seconds 90
+            $script:DnsWaited = $true
+            return
+        }
         Write-Host -NoNewline '.'; Start-Sleep -Seconds 5
     }
     Write-Host ''

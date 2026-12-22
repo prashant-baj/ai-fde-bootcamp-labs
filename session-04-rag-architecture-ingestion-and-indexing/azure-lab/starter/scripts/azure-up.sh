@@ -16,14 +16,24 @@ find_existing() {  # $1 kind, rest: list command
   local kind="$1"; shift
   "$@" -g "$RG" --query "[].name" -o tsv 2>/dev/null | grep -E "^$kind-$P(-|$)" | head -1 || true
 }
-public_dns() {  # public DNS over HTTPS, never the local resolver
+public_dns() {  # public DNS over HTTPS, never the local resolver. 0 found, 1 not yet, 2 cannot reach either service
+  local reached=0 out
   for u in "https://dns.google/resolve?name=$1&type=A" "https://cloudflare-dns.com/dns-query?name=$1&type=A"; do
-    curl -fsS -m 10 -H 'accept: application/dns-json' "$u" 2>/dev/null | grep -q '"Status":0.*"Answer"' && return 0
-  done; return 1
+    if out="$(curl -fsS -m 10 -H 'accept: application/dns-json' "$u" 2>/dev/null)"; then
+      reached=1; echo "$out" | grep -q '"Status":0.*"Answer"' && return 0
+    fi
+  done; [ "$reached" = 1 ] && return 1 || return 2
 }
+DNS_WAITED=0
 wait_dns() {
+  [ "$DNS_WAITED" = 1 ] && return 0
   printf 'waiting for %s in public DNS ' "$1"
-  for _ in $(seq 1 48); do public_dns "$1" && { echo ' ok'; return 0; }; printf '.'; sleep 5; done
+  for _ in $(seq 1 48); do
+    rc=0; public_dns "$1" || rc=$?
+    [ "$rc" = 0 ] && { echo ' ok'; return 0; }
+    [ "$rc" = 2 ] && { echo; echo "public DNS cannot be reached from this network: waiting 90 seconds for Azure instead"; sleep 90; DNS_WAITED=1; return 0; }
+    printf '.'; sleep 5
+  done
   echo; echo "$1 not in public DNS after 4 minutes: run this script again"; exit 1
 }
 
