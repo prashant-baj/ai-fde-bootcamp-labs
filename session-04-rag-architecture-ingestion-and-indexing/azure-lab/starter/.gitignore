@@ -1,0 +1,13 @@
+# Secrets and machine-specific files: never in Git
+.env
+.env.bak
+deployed-url.txt
+
+# Local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs hold request text from test calls
+logs/

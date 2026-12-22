@@ -1,0 +1,5 @@
+id,question,expected_answer,source_passage,type,status
+G-001,What credit does a customer get when a delivery is late?,A credit of the agreed percentage of the freight charge for that consignment,MSA-Acme-2025.md · 7.2,easy,untested
+G-002,From when does the revised late-delivery credit apply?,From 1 October 2026 under Amendment 1,Amendment-1-Acme.md · 2,edge,untested
+G-003,How does an agent send a proof of delivery to a customer?,Download the signed POD from the carrier portal and send it from the case record,SOP-Proof-of-Delivery.md · Steps,easy,untested
+G-004,What is the credit for a lost pallet in Oman?,not found,NONE,not-in-docs,untested

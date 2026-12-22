@@ -1,0 +1,4 @@
+{
+  "CUST-ACME": ["acct-acme", "all-agents"],
+  "CUST-BOLT": ["acct-bolt", "all-agents"]
+}

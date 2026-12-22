@@ -1,0 +1,67 @@
+# GitLab CI/CD for the reference app: the same three stages as scripts/pipeline.ps1.
+#   test    every push and merge request: pytest
+#   deploy  main only: build the image in Azure, run it in Container Apps, keys as secrets
+#   smoke   main only: /health and every request in smoke.json against the live URL
+#
+# Set up by the facilitator before the session (azure-lab/facilitator-gitlab-setup.md):
+#   CI/CD variables AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID (protected),
+#   AZURE_CLIENT_SECRET (protected, masked), and GROUP, all on your project; instance runners on; main protected.
+# Jobs run on gitlab.stackroute.in's standard (shared) runners, Docker executor.
+# You run azure-up at the start of each session, so the model and search exist in rg-fde-group-$GROUP.
+
+variables:
+  GROUP: "a"                     # set for you as a CI/CD variable on your project; that value wins
+  DRIVER_INITIALS: ""            # whose azure-up resources to use, if more than one person ran it
+  LOCATION: "eastus2"
+  PROMPT_VERSION: "v1"           # which prompts/<version>.md the deployed app uses
+  AZURE_OPENAI_API_VERSION: "2025-04-01-preview"
+  EMBEDDING_DIMENSIONS: "512"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+stages: [test, deploy, smoke]
+
+default:
+  interruptible: true
+  # tags: [<tag>]                # only if the standard runner takes tagged jobs only
+
+test:
+  stage: test
+  image: python:3.12-slim
+  cache:
+    key: pip-$CI_COMMIT_REF_SLUG
+    paths: [.cache/pip]
+  script:
+    - pip install -q -r requirements.txt
+    - pytest -q --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+deploy:
+  stage: deploy
+  image: mcr.microsoft.com/azure-cli:latest
+  resource_group: deploy-group-$GROUP   # one deploy at a time per group's app
+  interruptible: false
+  script:
+    - bash scripts/ci-deploy.sh
+  artifacts:
+    reports:
+      dotenv: deploy.env                # passes APP_URL to the smoke stage
+  environment:
+    name: group-$GROUP
+    url: $APP_URL
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+smoke:
+  stage: smoke
+  image: python:3.12-slim
+  needs: [deploy]
+  script:
+    - python scripts/smoke.py "$APP_URL"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

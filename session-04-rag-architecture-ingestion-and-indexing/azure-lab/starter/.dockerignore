@@ -1,0 +1,13 @@
+.env
+.env.bak
+.venv
+__pycache__
+logs
+tests
+eval
+scripts
+deployed-url.txt
+smoke.json
+data/docs
+.git
+context

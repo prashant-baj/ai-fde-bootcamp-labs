@@ -1,0 +1,4 @@
+id,question,expected_answer,source_passage,type,status
+G-001,What is the credit for a late delivery?,The agreed percentage of the freight charge,MSA-Acme-2025 · 7.2,easy,untested
+G-002,What did the credit become after the October amendment?,<expected>,<document · section>,edge,untested
+G-003,What is the credit for a lost pallet in Oman?,not found,NONE,not-in-docs,untested

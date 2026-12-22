@@ -1,0 +1,22 @@
+[
+  {
+    "name": "status question",
+    "path": "/triage",
+    "body": {"customer_id": "CUST-ACME", "email_text": "Hi, where is consignment 4471? It was due yesterday."},
+    "expect": 200,
+    "contains": "\"category\""
+  },
+  {
+    "name": "claim goes to a person",
+    "path": "/triage",
+    "body": {"customer_id": "CUST-ACME", "email_text": "Consignment 4471 arrived crushed. I want compensation."},
+    "expect": 200,
+    "contains": "\"needs_human\":true"
+  },
+  {
+    "name": "bad request is refused",
+    "path": "/triage",
+    "body": {"customer_id": "", "email_text": "hello"},
+    "expect": 422
+  }
+]

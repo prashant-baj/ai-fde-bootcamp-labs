@@ -1,0 +1,74 @@
+# The group's pipeline in Azure DevOps. Three stages:
+#   Test    every pull request into main, and every change to main: pytest
+#   Deploy  main only: build the image in Azure, run it in Container Apps, keys as secrets
+#   Smoke   main only: /health and every request in smoke.json against the live URL
+#
+# Needs, under Pipelines > Library, the variable group azure-lab (your group leads fill it in):
+#   GROUP                                                      your group letter (a-e)
+#   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID   from the driver's vLabs access page
+#   AZURE_CLIENT_SECRET                                       same page; locked (secret)
+#   DRIVER_INITIALS (optional)                                whose azure-up resources to use, if more than one
+# and azure-up run by the driver this session, so the model and search exist in rg-fde-group-$GROUP.
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+variables:
+  - group: azure-lab
+  - name: LOCATION
+    value: eastus2
+  - name: PROMPT_VERSION
+    value: v1                      # which prompts/<version>.md the deployed app uses
+  - name: AZURE_OPENAI_API_VERSION
+    value: 2025-04-01-preview
+  - name: EMBEDDING_DIMENSIONS
+    value: '512'
+
+pool:
+  name: Default                    # the programme's agents; on Microsoft-hosted agents use: vmImage: ubuntu-latest
+
+stages:
+  - stage: Test
+    jobs:
+      - job: Test
+        steps:
+          - script: |
+              python3 -m venv .venv && . .venv/bin/activate
+              pip install -q -r requirements.txt
+              pytest -q --junitxml=report.xml
+            displayName: pytest
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFiles: report.xml
+
+  - stage: Deploy
+    dependsOn: Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - job: Deploy
+        steps:
+          - script: bash scripts/ci-deploy.sh
+            displayName: Deploy to Container Apps
+            env:
+              AZURE_CLIENT_SECRET: $(AZURE_CLIENT_SECRET)   # secret variables reach a script only when mapped here
+          - script: |
+              . ./deploy.env
+              echo "##vso[task.setvariable variable=APP_URL;isOutput=true]$APP_URL"
+            name: out
+            displayName: Pass the app URL to the smoke stage
+
+  - stage: Smoke
+    dependsOn: Deploy
+    variables:
+      APP_URL: $[ stageDependencies.Deploy.Deploy.outputs['out.APP_URL'] ]
+    jobs:
+      - job: Smoke
+        steps:
+          - script: python3 scripts/smoke.py "$(APP_URL)"
+            displayName: Smoke test the live app
