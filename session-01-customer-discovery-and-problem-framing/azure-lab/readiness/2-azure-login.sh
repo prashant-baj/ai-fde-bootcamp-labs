@@ -77,7 +77,7 @@ fi
 unset PASSWORD
 if [ -z "$SIGNED" ]; then
   echo "Sign in as $USER_LAB (loginId) with the loginpassword from vLabs, and complete MFA if asked. If your own account appears, choose 'Use another account'."
-  az login --tenant "$TENANT" $DEVICE --only-show-errors --output none || die "Sign-in failed. Check the lab user name and password, and that the lab is still running."
+  az login --tenant "$TENANT" $DEVICE --only-show-errors --output none || die "Sign-in failed. If the error above says CERTIFICATE_VERIFY_FAILED, run ./readiness/0-fix-certificates.sh and open a new terminal. Otherwise check the lab user name and password, and that the lab is still running."
 fi
 az account set --subscription "$SUB" 2>/dev/null || die "Subscription $SUB is not visible to this account. Is the lab still running?"
 

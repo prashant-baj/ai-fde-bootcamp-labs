@@ -39,6 +39,8 @@ The script then opens the Microsoft sign-in. Enter the loginId and loginpassword
 
 `-UsePassword` (Windows) or `--use-password` (macOS/Linux) asks for the loginpassword in the terminal and signs in without a browser. Use it only for a lab tenant that does not require MFA.
 
+On a company laptop, if sign-in stops with `CERTIFICATE_VERIFY_FAILED ... self-signed certificate in certificate chain`, the company network is re-signing HTTPS traffic: run `.\0-fix-certificates.ps1` (macOS: `./0-fix-certificates.sh`) once, open a new terminal, and sign in again. The script checks for this before it signs in.
+
 You can run the scripts from the lab folder or from inside the `readiness` folder.
 
 The script then selects the lab subscription, stops if you are signed in with any account other than the lab user, and sets your Azure DevOps defaults.

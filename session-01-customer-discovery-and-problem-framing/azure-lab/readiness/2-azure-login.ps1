@@ -89,6 +89,20 @@ if ($All) {
 Write-Host "Saved to $ConfigPath (no password)." -ForegroundColor Green
 
 # --- Sign in --------------------------------------------------------------
+# A company network that inspects HTTPS makes every Azure CLI call fail with CERTIFICATE_VERIFY_FAILED.
+# Check that first, with the Azure CLI's own Python, so nobody is told to check their password.
+$azCmdPath = (Get-Command az -ErrorAction SilentlyContinue).Source
+$azPython = if ($azCmdPath) { Join-Path (Split-Path (Split-Path $azCmdPath)) 'python.exe' }
+if ($azPython -and (Test-Path $azPython)) {
+    $probe = "import os,ssl,certifi,urllib.request; ca=os.environ.get('REQUESTS_CA_BUNDLE') or certifi.where(); urllib.request.urlopen('https://login.microsoftonline.com', context=ssl.create_default_context(cafile=ca), timeout=20); print('ok')"
+    $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $probeOut = (& $azPython -I -c $probe 2>&1) | Out-String
+    $ErrorActionPreference = $eap
+    if ($probeOut -match 'CERTIFICATE_VERIFY_FAILED|self.signed certificate') {
+        Stop-WithMessage "Your network inspects HTTPS traffic, so the Azure CLI does not trust its certificate. Fix it once on this laptop: run .\readiness\0-fix-certificates.ps1, close this terminal and VS Code, open a new terminal, and run this script again."
+    }
+}
+
 Write-Host ''
 Write-Host "Signing in as $($cfg.lab_username) ..." -ForegroundColor Cyan
 $signedIn = $false
@@ -117,7 +131,7 @@ if (-not $signedIn) {
     $loginArgs = @('login', '--tenant', $cfg.tenant_id, '--only-show-errors', '--output', 'none')
     if ($DeviceCode) { $loginArgs += '--use-device-code' }
     & az @loginArgs
-    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Sign-in failed. Check the lab user name and password, and that the lab is still running.' }
+    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Sign-in failed. If the red text above says CERTIFICATE_VERIFY_FAILED, run .\readiness\0-fix-certificates.ps1 and open a new terminal. Otherwise check the lab user name and password, and that the lab is still running.' }
 }
 
 az account set --subscription $cfg.subscription_id 2>$null

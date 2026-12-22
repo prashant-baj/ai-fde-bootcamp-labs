@@ -60,6 +60,8 @@ Your laptop must reach these sites, including through any company proxy or VPN. 
 | `dev.azure.com` | Azure DevOps |
 | The vLabs portal | Starting your lab (address in your joining details) |
 
+**Company laptops:** many company networks inspect HTTPS traffic and re-sign it with the company's own certificate. Browsers trust it; the Azure CLI and Python do not, and fail with `CERTIFICATE_VERIFY_FAILED ... self-signed certificate in certificate chain`. The fix takes a minute and needs no administrator rights: see [Troubleshooting](#company-network-certificate_verify_failed).
+
 From session 3 your code also calls the Azure services directly. Ask your IT team to allow these domains if your network filters traffic:
 
 | Domain | Service |
@@ -289,8 +291,43 @@ If anything fails, send your programme coordinator the **FAIL lines only**. Neve
 
 ## Troubleshooting
 
+### Company network: CERTIFICATE_VERIFY_FAILED
+
+**Symptom.** Sign-in (Part B), or any later `az` command, `pip install` or the Python app, stops with:
+
+```
+[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
+```
+
+Part B may then say *Sign-in failed. Check the lab user name and password*: the password is not the problem.
+
+**Cause.** Your company's network inspects HTTPS traffic and re-signs it with the company's own root certificate. Windows trusts that certificate; the Azure CLI and Python carry their own list of trusted certificates, which does not include it. Starting the lab in vLabs does not change this.
+
+**Fix, once per laptop** (no administrator rights):
+
+```powershell
+cd ai-fde-bootcamp-labs/session-01-customer-discovery-and-problem-framing/azure-lab
+.\readiness\0-fix-certificates.ps1
+```
+
+macOS: `./readiness/0-fix-certificates.sh`. Then **close the terminal and VS Code**, open a new terminal, and run Part B again.
+
+The script builds one certificate bundle from the Azure CLI's own list plus the certificates Windows already trusts (which include your company's), and sets `REQUESTS_CA_BUNDLE` and `SSL_CERT_FILE` for your user, so the Azure CLI, the Azure SDKs and Python's HTTP clients use it. It adds nothing Windows does not already trust, and turns nothing off. `-Undo` removes it.
+
+| If | Then |
+| --- | --- |
+| It ends with *Check: the Azure sign-in page now opens* | Done: open a new terminal |
+| It ends with *Check failed* | Your company's certificate is not in the Windows store. Ask your IT team for "the certificate bundle for developer tools" (Python, Azure CLI), or tell your programme coordinator |
+| `pip install` still fails with the same error | `pip config set global.cert "%USERPROFILE%\.ca-bundle-with-corporate.pem"`, then install again |
+| It worked yesterday and fails today | The Azure CLI was updated, or the company changed its certificate: run the script again |
+
+Never "fix" it by turning certificate checking off (for example `AZURE_CLI_DISABLE_CONNECTION_VERIFICATION`): that removes the protection the company's network is there to provide.
+
+### Other problems
+
 | Symptom | Cause and fix |
 | --- | --- |
+| `CERTIFICATE_VERIFY_FAILED` or `SSLError` anywhere | See [Company network](#company-network-certificate_verify_failed) above |
 | `az` works in a normal terminal but not in the VS Code terminal | VS Code kept an old PATH. Close **all** VS Code windows (check the system tray) and reopen VS Code. If it still fails, run `Test-Path "C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd"`. If that shows `True`, remove any `...Program Files (x86)\Microsoft SDKs\Azure\CLI2\wbin` entry from your Path environment variable and add `C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin` |
 | `Missing ... lab-config.json` | Run Part B first; it creates the file |
 | A Windows "Sign in" window shows only your own accounts | Choose **Work or school account** under *Use a different account* |
