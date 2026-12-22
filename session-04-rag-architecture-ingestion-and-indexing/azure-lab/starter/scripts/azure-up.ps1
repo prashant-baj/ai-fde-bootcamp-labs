@@ -161,8 +161,28 @@ $aoaiEndpoint = Invoke-Az cognitiveservices account show -g $rg -n $aoai --query
 
 # ---- 3. Search service, keyless
 Step "3/5 Azure AI Search ($SearchSku)"
-$search = Find-Existing 'srch' @('search', 'service', 'list') "[?provisioningState=='succeeded'].name"
-if ($search) { Write-Host "$search there, kept" }
+# Yours, in any state: a Free service still being set up counts against the one-per-subscription quota.
+$search = Find-Existing 'srch' @('search', 'service', 'list')
+if ($search) {
+    $state = Try-Az search service show -g $rg -n $search --query provisioningState -o tsv
+    if ($state -eq 'provisioning') {
+        Write-Host -NoNewline "$search is still being set up by Azure "
+        foreach ($i in 1..60) {
+            Start-Sleep -Seconds 10; Write-Host -NoNewline '.'
+            $state = Try-Az search service show -g $rg -n $search --query provisioningState -o tsv
+            if ($state -ne 'provisioning') { break }
+        }
+        Write-Host ''
+    }
+    if ($state -eq 'failed') {
+        Write-Host "$search failed to set up; deleting it so a new one can be made" -ForegroundColor Yellow
+        Invoke-Az search service delete -g $rg -n $search --yes -o none | Out-Null
+        $search = $null
+    } elseif ($state -ne 'succeeded') {
+        throw "$search is '$state' after 10 minutes. Run this script again in a few minutes."
+    } else { Write-Host "$search there, kept" }
+}
+if ($search) { }
 else {
     $search = "srch-$prefix-$run"
     # Free search capacity runs out region by region. The index can live in another region than the
@@ -183,7 +203,9 @@ else {
         }
         Write-Host $text -ForegroundColor Red
         if ($text -match 'free|quota|limit') {
-            throw 'Search service not created: the subscription already has its one Free search service. Tell your programme coordinator; do not use -SearchSku basic yourself, it costs money.'
+            $others = Try-Az search service list --query "[?sku.name=='free'].{name:name, group:resourceGroup, state:provisioningState}" -o tsv
+            if ($others) { Write-Host "Free search services already in this subscription:`n$others" -ForegroundColor Yellow }
+            throw 'Search service not created: the subscription already has its one Free search service (listed above, if Azure shows it). If it is yours in rg-fde-group-' + $Group + ', run this script again in a few minutes; if not, tell your programme coordinator. Do not use -SearchSku basic yourself: it costs money.'
         }
         throw "Search service not created in $region`: Azure's message is above."
     }

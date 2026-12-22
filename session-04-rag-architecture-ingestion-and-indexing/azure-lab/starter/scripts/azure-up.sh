@@ -63,7 +63,14 @@ deploy embed text-embedding-3-small 1 GlobalStandard Standard
 AOAI_EP="$(az cognitiveservices account show -g "$RG" -n "$AOAI" --query properties.endpoint -o tsv)"
 
 echo "==== 3/5 Azure AI Search ($SKU)"
-SRCH="$(az search service list -g "$RG" --query "[?provisioningState=='succeeded'].name" -o tsv 2>/dev/null | grep -E "^srch-$P(-|$)" | head -1 || true)"
+SRCH="$(az search service list -g "$RG" --query "[].name" -o tsv 2>/dev/null | grep -E "^srch-$P(-|$)" | head -1 || true)"
+if [ -n "$SRCH" ]; then   # yours, in any state: a Free service still being set up counts against the quota
+  ST="$(az search service show -g "$RG" -n "$SRCH" --query provisioningState -o tsv 2>/dev/null || true)"
+  if [ "$ST" = provisioning ]; then printf '%s is still being set up by Azure ' "$SRCH"
+    for _ in $(seq 1 60); do sleep 10; printf '.'; ST="$(az search service show -g "$RG" -n "$SRCH" --query provisioningState -o tsv 2>/dev/null || true)"; [ "$ST" != provisioning ] && break; done; echo; fi
+  if [ "$ST" = failed ]; then echo "$SRCH failed to set up; deleting it"; az search service delete -g "$RG" -n "$SRCH" --yes -o none; SRCH=""
+  elif [ "$ST" != succeeded ]; then echo "$SRCH is '$ST': run this script again in a few minutes"; exit 1; fi
+fi
 if [ -z "$SRCH" ]; then
   MADE=""
   for R in "$LOC" ${SEARCH_REGIONS:-eastus centralus westus2 westus3 southcentralus canadacentral}; do
