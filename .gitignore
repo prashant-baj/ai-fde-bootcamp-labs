@@ -33,4 +33,4 @@ docs/
 # (Session 3 holds the pipeline template; it is published with that session.)
 # session-02-problem-decomposition-and-scoping/
 # session-03-prompting-tools-and-a-first-deployed-endpoint/
-session-04-rag-architecture-ingestion-and-indexing/
+# session-04-rag-architecture-ingestion-and-indexing/

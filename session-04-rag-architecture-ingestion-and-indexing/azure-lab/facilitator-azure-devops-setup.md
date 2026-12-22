@@ -30,7 +30,7 @@ The setup script (kept with the facilitator's materials, outside this repository
 | Step | Result |
 | --- | --- |
 | Project | `Group <G> - <case>`, private, with a one-line description of the case |
-| Repository | Seeded with the reference app: session 3 app plus the pipeline files from [`starter/`](starter/) |
+| Repository | Seeded with the starter app: the Meridian session 3 app plus the pipeline files from [`starter/`](starter/), with a README and its architecture |
 | Branch policies on `main` | Pull request required; one approval, not the author's; a lead (Project Administrators) required; the `Test` stage must pass; no force push |
 | Variable group `azure-lab` | `GROUP` set; the leads fill in the driver's `AZURE_*` values in lab 1, step 0 |
 | Pipeline | From `azure-pipelines.yml`, on the agent pool `Default` |

@@ -71,28 +71,40 @@ The `az config` line makes `az login` open the browser instead of the Windows ac
 
 ## Part 1: the pipeline in Azure DevOps
 
-The facilitator has set up your group's organization, project, repository (it holds the reference app with the pipeline files), pipeline and agents. The full guide, with the why: [lab 1](../lab-1-pipeline.md).
+The facilitator has set up your group's organization, project, repository (it holds the starter app, already wired to the pipeline), pipeline and agents. The full guide, with the why: [lab 1](../lab-1-pipeline.md).
 
 ### 0. A lead fills in the variable group (3 min)
 
 Project → **Pipelines → Library → `azure-lab`**: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `AZURE_CLIENT_SECRET` (**locked**) from the **driver's** vLabs access page. `GROUP` is already set. **Save.** Same person as ran `azure-up`.
 
-### 1. Clone the repository and bring your app in (the driver, 7 min)
+### 1. Clone the starter app and run it (the driver, 4 min)
 
 Project → **Repos → Files → Clone** → copy the HTTPS address. Next to your project folder:
 
 ```powershell
 git clone <the HTTPS address> group-repo          # sign in with your lab login ("Use another account")
 cd group-repo
-robocopy "<your project folder>" . /E /XD .git .venv logs __pycache__ .pytest_cache `
-  /XF .gitignore .dockerignore .gitattributes azure-pipelines.yml deployed-url.txt
 Copy-Item "<your project folder>\.env" .
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pytest -q
+pytest -q                                          # the starter app, as it is
 ```
 
-Delete reference files your app does not use. From now on `group-repo` is your project folder: set `$S4` again if you open a new terminal.
+From now on `group-repo` is your project folder: set `$S4` again if you open a new terminal.
+
+### 2. Try the pipeline on the starter app (a lead, 2 min, then 5 to 10 min of pipeline)
+
+Project → **Pipelines → Pipelines** → your pipeline → **Run pipeline** → `main` → **Run**. If it asks for permission: **View → Permit**. `Test` → `Deploy` → `Smoke`; the `Deploy` log ends with `Deployed: https://...`. Carry on with step 3 while it runs. Red at `Deploy`: fix step 0 or `azure-up` now, before you change anything.
+
+### 3. Make it yours (the driver, 3 min)
+
+```powershell
+robocopy "<your project folder>" . /E /XD .git .venv logs __pycache__ .pytest_cache `
+  /XF .gitignore .dockerignore .gitattributes azure-pipelines.yml deployed-url.txt .env
+pytest -q                                          # now your app
+```
+
+Delete starter files your app does not use.
 
 | File (already in the repository) | Does |
 | --- | --- |
@@ -103,7 +115,7 @@ Delete reference files your app does not use. From now on `group-repo` is your p
 | `.gitignore` | Keeps `.env`, `.venv`, `logs/` and `deployed-url.txt` out of Git |
 | `.dockerignore` | Keeps `.env`, tests, scripts and `context/` out of the app's image |
 
-### 2. Bring your project context in (3 min)
+### 4. Bring your project context in (3 min)
 
 ```powershell
 Copy-Item "<where they are>\discovery\*" .\context\discovery\
@@ -112,7 +124,7 @@ Copy-Item "<where they are>\judgement-log.md" .\context\
 
 Check: `context\discovery\` holds `questions.md`, `evidence-log.md`, `problem-statement.md`, `issue-tree.md`, `task-scorecard.md` and `brief.md`; `context\judgement-log.md` exists. From now on, judgement-log lines go into `context\judgement-log.md`.
 
-### 3. Write your three smoke requests (5 min)
+### 5. Write your three smoke requests (5 min)
 
 Edit `smoke.json`: one ordinary request, one that your code rule sends to a person, one broken request. Use your own customer ids, wording and field names.
 
@@ -137,7 +149,7 @@ uvicorn app.main:app --reload                       # terminal 1
 python scripts\smoke.py http://127.0.0.1:8000       # terminal 2: expect SMOKE PASSED
 ```
 
-### 4. Branch, push, pull request (the driver, then a lead; 4 min, then 5 to 10 min of pipeline)
+### 6. Branch, push, pull request (the driver, then a lead; 4 min, then a few minutes of pipeline)
 
 ```powershell
 git switch -c lab1-our-app
@@ -147,7 +159,7 @@ git commit -m "Session 4, lab 1: our app, project context and smoke requests"
 git push -u origin lab1-our-app
 ```
 
-**Repos → Pull requests → New pull request** into `main` → **Create**. The **Tests** check runs; a **lead** other than the author clicks **Approve**; then **Complete**. The merge runs `Test` → `Deploy` → `Smoke` on `main`. First run only: a lead clicks **View → Permit** if the run asks for permission. The first deploy takes the longest; carry on with the session. The `Smoke` stage ends:
+**Repos → Pull requests → New pull request** into `main` → **Create**. The **Tests** check runs; a **lead** other than the author clicks **Approve**; then **Complete**. The merge runs `Test` → `Deploy` → `Smoke` on `main`, now with your app. The `Smoke` stage ends:
 
 ```
 GET /health: ok, prompt v1
@@ -159,7 +171,7 @@ SMOKE PASSED
 
 Everyone else: after the merge, `git clone` the repository too, and work in branches.
 
-### 5. Test the live app (3 min)
+### 7. Test the live app (3 min)
 
 The last line of the `Deploy` stage's log is `Deployed: https://...`.
 
@@ -175,7 +187,7 @@ az containerapp logs show -n app-fde-group-a -g rg-fde-group-a --tail 20
 
 **In the Azure portal** (signed in as the driver), open `rg-fde-group-a`: Container App `app-fde-group-a` → **Revisions and replicas** (one revision per deploy, named after your commit) and **Log stream**; the container registry → **Repositories** for the image.
 
-### 6. Watch it refuse (3 min)
+### 8. Watch it refuse (3 min)
 
 ```powershell
 git switch main; git pull
@@ -187,9 +199,18 @@ git push -u origin break-a-test
 
 Open a pull request into `main`. Expected: **Tests** goes red and **Complete** stays unavailable; nothing reaches `main`; the live app keeps running. **Abandon** the pull request.
 
-**Part 1 done when:** `azure-lab` filled in, your app and context on `main` through an approved pull request, a green `Test` → `Deploy` → `Smoke` run, the live app answered `try.py`, and a pull request that could not be completed.
+**Part 1 done when:** `azure-lab` filled in, the starter app deployed by the pipeline, your app and context on `main` through an approved pull request, a green `Test` → `Deploy` → `Smoke` run, the live app answered `try.py`, and a pull request that could not be completed.
 
-**No Azure DevOps today?** `.\scripts\pipeline.ps1 -Group a` runs the same three stages from your laptop.
+**Without the pipeline** (the agents run only while the facilitator's lab is active). The same checks from your laptop, with your own lab sign-in:
+
+```powershell
+pytest -q                                           # the Test stage
+uvicorn app.main:app --reload                       # terminal 1
+python scripts\smoke.py http://127.0.0.1:8000       # terminal 2: the Smoke stage, against your local app
+.\scripts\pipeline.ps1 -Group a                    # or all three stages, deploying as you into your lab
+```
+
+Changes still reach `main` through a branch and a pull request.
 
 ---
 
@@ -330,7 +351,7 @@ Invoke-RestMethod "$url/health"            # prompt_version should be v2
 | `DeploymentNotFound` while embedding | `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` must be `embed`. |
 | Every `/ask` answer is "not found" | The access groups you send do not match `access_group` in `metadata.json`. |
 | `git push` refused: *TF402455* | You pushed to `main`: push a branch and open a pull request. |
-| A run waits for an agent for minutes | Agents are started at the start of each session: tell the facilitator. |
+| A run waits for an agent for minutes | The agents run only while the facilitator's lab is active: tell the facilitator, and test from your laptop meanwhile (end of Part 1). |
 | *This pipeline needs permission to access a resource* | A lead: **View → Permit**. |
 | **Complete** greyed out | Tests not green, or no approval from a lead other than the author. |
 | `Deploy`: *set the AZURE_* values in the azure-lab variable group* | A lead fills in `azure-lab` (Part 1, step 0). |
