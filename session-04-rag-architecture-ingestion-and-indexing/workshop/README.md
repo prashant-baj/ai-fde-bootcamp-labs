@@ -29,7 +29,7 @@ The half of session 3 we did not reach: [session 3, lab 1, parts D and E](../../
 | --- | --- | --- | --- |
 | 1 | Add the starter, check `.env` | 5 min | Services came up with `azure-up` at the start. Copy the starter; `pip install` |
 | 2 | Source inventory and chunk rules | 8 min | Owner, version. Is it really a database? |
-| 3 | Run the ingestion | 22 min | Dry run, read your chunks, then index. Note the tokens |
+| 3 | Run the ingestion, look inside Azure | 22 min | Dry run, read your chunks, then index. Note the tokens. Then open it in the Azure portal: the index, its fields, the chunks and a vector in Search explorer, the token metrics |
 | 4 | Connect: `/ask` and the tool | 15 min | Cite or "not found"; `search_documents`; access from code |
 | 5 | Ship it, write the checkpoint | 5 min | An `/ask` smoke request, the pipeline, `checkpoint.md` |
 | Over the break | Ten golden questions, cold | before session 5 | At least two unanswerable. Write them before you look at more answers |

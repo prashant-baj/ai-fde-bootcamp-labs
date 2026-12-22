@@ -36,6 +36,7 @@ TOOL     search_documents(query)                                       (inside /
 | `retrieval/index_schema.py` | The index fields, including `access_group` |
 | `retrieval/ingest.py` | The ingestion pipeline and its cost log; safe to re-run |
 | `retrieval/search.py` | Hybrid search and the security filter |
+| `retrieval/inspect_index.py` | Optional, after the portal: the same view of the index from the terminal |
 | `retrieval/dns_fallback.py` | Safety net: asks public DNS for Azure names if this laptop's DNS has a stale answer |
 | `app/rag.py`, `app/rag_api.py` | `/ask`: grounded answers, citation checks, honest "not found" |
 | `app/search_tool.py` | Retrieval as a tool: the access filter applied in code |
@@ -74,7 +75,7 @@ Add the three packages from the starter's `requirements.txt` that yours lacks (`
 pip install -r requirements.txt
 ```
 
-`pytest -q` fails on `test_tool_is_registered...` until step 5. That failing test is your reminder.
+`pytest -q` fails on `test_tool_is_registered...` until step 6. That failing test is your reminder.
 
 ## Step 3: source inventory and chunk rules (8 min)
 
@@ -82,7 +83,7 @@ Fill `retrieval/sources.md` from [`../templates/sources.md`](../templates/source
 
 Write your chunking choice per document type in `retrieval/index-design.md` (template: [`../templates/index-design.md`](../templates/index-design.md)).
 
-## Step 4: run the ingestion (17 min)
+## Step 4: run the ingestion (12 min)
 
 1. Try it on the Meridian samples first, so you know it works:
    ```powershell
@@ -96,7 +97,79 @@ Write your chunking choice per document type in `retrieval/index-design.md` (tem
    ```
 4. Note the documents, chunks and embedding tokens it prints. They go in your Economics line.
 
-## Step 5: connect retrieval to your app (15 min)
+## Step 5: open what you built, in the Azure portal (8 min)
+
+Ingestion ran on your laptop; what it created lives in Azure. Before you trust an answer, go and look at it: one person drives the portal on the shared screen, everyone answers the questions. Nothing here changes anything.
+
+**Sign in.** [portal.azure.com](https://portal.azure.com) with your lab login (**Use another account** if it offers your company account). Top right, check the directory is the lab's.
+
+### a. The resource group (1 min)
+
+**Resource groups → `rg-fde-group-<g>`.** You see what `azure-up` created: the model resource `aoai-fde-group-<g>-<initials>-<run>`, the search service `srch-...`, Document Intelligence `docint-...` (and, after lab 1, the Container App and its registry).
+
+*Question:* which of these does ingestion use, and which does the app use when it answers?
+
+### b. The index (2 min)
+
+Open **`srch-...`** → **Search management → Indexes → `group-<g>-index`**.
+
+| Look at | What it tells you |
+| --- | --- |
+| **Documents** | How many chunks you indexed: one search document per chunk |
+| **Storage size** and **Vector index size** | How much of the index is vectors |
+| **Fields** tab | Each field's type and attributes: **Searchable**, **Filterable**, **Retrievable**. `content_vector` is `Collection(Edm.Single)` with **512 dimensions** |
+| **Vector profiles** tab | The profile `default`, using the **HNSW** algorithm, and its similarity metric |
+
+*Questions:* why is `access_group` filterable but not searchable? Which field does keyword search read, and which does vector search read? What would you have to do if you changed the embedding model?
+
+### c. Search explorer: the chunks themselves (4 min)
+
+On the index, **Search explorer** → **View → JSON view**. Run each query, read the results.
+
+1. Every chunk and its labels:
+   ```json
+   {"search": "*", "count": true, "select": "source_document,section,version,access_group", "top": 20}
+   ```
+   *Does every chunk have a section and an access group? Any chunk that is only a heading or half a table?*
+2. A keyword search, ranked:
+   ```json
+   {"search": "late delivery credit", "select": "source_document,section,version", "top": 3}
+   ```
+   *Look at `@search.score`. Do the contract and the amendment both come back? Which version is first?*
+3. The same, through the access filter, the way your app asks:
+   ```json
+   {"search": "late delivery credit", "filter": "access_group eq 'all-agents'", "select": "source_document,section,access_group", "top": 3}
+   ```
+   *What disappeared, and why? Now try `access_group eq 'acct-acme'`.*
+4. A chunk's vector:
+   ```json
+   {"search": "late delivery credit", "select": "section,content_vector", "top": 1}
+   ```
+   *512 numbers: that chunk's position in meaning space. You cannot read them; only distances between them mean anything.*
+
+The portal cannot run a vector search on this index from text: it has no vectorizer, because your app embeds the question itself and sends the numbers. That is the code in `retrieval/search.py`.
+
+### d. The models and what ingestion cost (1 min)
+
+Open **`aoai-...`** → **Monitoring → Metrics**. Metric **Processed Inference Tokens**, **Apply splitting** by model deployment, last hour.
+
+*The `embed` line is your ingestion: does it match the tokens `ingest` printed? The `chat` line is every answer since.* Optional: **Overview → Go to Foundry portal → Deployments** shows `chat` and `embed`, their model and version.
+
+Ingested PDFs or scans? **`docint-...` → Metrics** shows the pages Document Intelligence read. Markdown and text files never reach it.
+
+### Check your reading from the terminal (optional)
+
+`retrieval/inspect_index.py` prints the same things, read-only. Use it after the portal, to check what you saw:
+
+```powershell
+python -m retrieval.inspect_index                                   # index, fields, chunks per document
+python -m retrieval.inspect_index --chunk MSA-Acme-2025.md 2         # one chunk: labels, text, its vector
+python -m retrieval.inspect_index --ask "What credit applies to a late delivery?" --groups all-agents
+```
+
+**Evidence** line in `context/judgement-log.md`: "Index: N chunks from M documents, vectors X of Y MB; embed tokens T; the access filter removed K of the top results for an all-agents caller."
+
+## Step 6: connect retrieval to your app (14 min)
 
 **a. The direct route, `/ask`.** Add two lines to `app/main.py`, after `app = FastAPI(...)`:
 
@@ -141,7 +214,7 @@ Send `/triage` a message that asks about a term in your documents (with `try.py`
 
 The model chose the words to search for. Code chose what the caller may read. That split is the same one as your session 3 tool, and it is the one every agent in later sessions keeps.
 
-## Step 6: ship it through the pipeline (3 min, then it runs)
+## Step 7: ship it through the pipeline (3 min, then it runs)
 
 Add an `/ask` request to `smoke.json`:
 
@@ -164,7 +237,7 @@ git push -u origin lab2-retrieval
 
 Open a pull request into `main`; **Tests** runs; a lead approves; **Complete**. On `main`, the `Deploy` stage finds your search service, passes its settings to the app and stores its key as a Container App secret: the deployed app has no role of its own, so it uses the key while your laptop stays keyless. The index stays in Azure AI Search; the image carries no documents. Check `git status` before committing: `data/docs` holds client material, so commit it only if your programme coordinator has confirmed it may sit in your group's repository.
 
-## Step 7: judgement log and checkpoint (5 min)
+## Step 8: judgement log and checkpoint (3 min)
 
 - `context/judgement-log.md`: **Approach** (your retrieval choices), **Trust** (the access rule, and that the model cannot change it), **Economics** (ingestion tokens).
 - `checkpoint.md` (template: [`../templates/checkpoint.md`](../templates/checkpoint.md)) with the command that rebuilds your index. The lab subscription is cleared between sessions, so from session 5 on you start with `.\scripts\azure-up.ps1 -Group a -Initials pb -Ingest`: resources back, index rebuilt from `data/docs`.

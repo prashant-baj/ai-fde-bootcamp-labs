@@ -261,6 +261,20 @@ Expected: the number of chunks and documents, then a JSON summary with the embed
 
 Then replace the samples with your case documents and `data/docs/metadata.json`, and run both commands again.
 
+### 3b. Open what you built, in the Azure portal (8 min)
+
+[lab 2, step 5](../lab-2-retrieval.md#step-5-open-what-you-built-in-the-azure-portal-8-min) has the questions to answer. In short, at [portal.azure.com](https://portal.azure.com) with your lab login:
+
+1. **Resource groups → `rg-fde-group-a`**: the model, search and Document Intelligence that `azure-up` created.
+2. **`srch-...` → Indexes → `group-a-index`**: Documents, Storage size, Vector index size; the **Fields** tab (`content_vector`, 512 dimensions; which fields are filterable); **Vector profiles** (HNSW).
+3. **Search explorer → View → JSON view**:
+   `{"search": "*", "count": true, "select": "source_document,section,version,access_group", "top": 20}`, then
+   `{"search": "late delivery credit", "filter": "access_group eq 'all-agents'", "select": "source_document,section,access_group", "top": 3}`, then
+   `{"search": "late delivery credit", "select": "section,content_vector", "top": 1}`.
+4. **`aoai-...` → Monitoring → Metrics** → *Processed Inference Tokens*, split by deployment: the `embed` line is your ingestion.
+
+Optional, afterwards, to check what you saw: `python -m retrieval.inspect_index` (and `--chunk MSA-Acme-2025.md 2`).
+
 ### 4. Connect retrieval to the app
 
 **a. `/ask`.** In `app/main.py`, after `app = FastAPI(...)`, add:
